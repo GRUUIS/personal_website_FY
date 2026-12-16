@@ -69,7 +69,15 @@
     function show(position) {
       index = (position + pictures.length) % pictures.length;
       const image = pictures[index];
-      preview.src = image.dataset.full || image.src;
+      // Show the cached cover while the full-size artwork loads.
+      preview.src = image.src;
+      if (image.dataset.full) {
+        const full = new Image();
+        full.onload = () => {
+          if (index === position) preview.src = full.src;
+        };
+        full.src = image.dataset.full;
+      }
       preview.alt = image.alt;
       const count = pictures.length > 1 ? `${index + 1} / ${pictures.length}　` : '';
       dialog.querySelector('#viewer-caption').textContent = count + image.alt;
