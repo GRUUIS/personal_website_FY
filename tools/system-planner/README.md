@@ -4,11 +4,11 @@ A local workbench for game system specifications, UI layouts, mind maps, and int
 
 ## Quick start
 
-1. Download this repository as a ZIP and extract it.
-2. Double-click **`index.html` in the root folder** and open it with Chrome or Edge.
+1. Extract the [offline package](../../docs/tools/system-planner.zip) or save this entire tool folder.
+2. Double-click **`index.html` in the tool folder** and open it with Chrome or Edge.
 3. Start a new project, or open the included `.sysplan` example.
 
-The root `index.html` is the **only runnable HTML entry point**. It bundles the editor, styles, Mermaid, and a starter example. Daily use requires no installation, Node.js, server, or internet connection. On Windows, `启动工具.cmd` is an optional shortcut to the same file.
+Keep `mermaid.js` beside `index.html` when copying this folder. The portfolio version loads the diagram library only when you open a diagram or export a document that includes one. The offline ZIP already includes the library inside its HTML file. Both versions work without a server or internet connection. On Windows, `启动工具.cmd` is an optional shortcut.
 
 To try the interaction demo, click **打开交互使用示例** at the bottom left, then **交互预览** at the top right. Save your current project before switching examples.
 
@@ -56,9 +56,9 @@ Save a project file before moving `index.html`, switching browsers or computers,
 | Move selection | Arrow keys; Shift for 10 pixels |
 | Mind-map child / sibling | Tab / Enter |
 
-## Repository structure
+## Source repository structure
 
-The repository contains the editable source directly. There is no source ZIP to unpack.
+The following layout and development commands apply to the [source repository](https://github.com/GRUUIS/game-system-planner). This portfolio folder contains the built editor.
 
 ```text
 index.html                       # Only standalone entry point
@@ -111,5 +111,5 @@ The planning guide is a bundled workflow snapshot dated 2026-09-24. It does not 
 
 ## Third-party component
 
-Mermaid is bundled for offline diagram rendering. Its license is provided in `public/vendor/LICENSE`; version metadata is in `references/mermaid-package.json`.
+Mermaid is bundled for offline diagram rendering. See [the MIT license](MERMAID-LICENSE.txt) in this folder.
 

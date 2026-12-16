@@ -160,7 +160,7 @@ main {
     padding: 32px;
     background:
         linear-gradient(rgba(255, 250, 240, 0.92), rgba(255, 250, 240, 0.92)),
-        url("poster.png") center / cover;
+        url("poster.webp") center / cover;
     text-align: center;
     transition: opacity 300ms ease, visibility 300ms ease;
 }

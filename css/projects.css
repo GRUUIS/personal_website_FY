@@ -16,6 +16,7 @@
 .search input::placeholder { color:#9694b0 }
 .search kbd { font:13px/19px Outfit,sans-serif;text-align:center;width:19px;border-radius:4px;border:1px solid #ffffff21 }
 .search input:focus,.search input:not(:placeholder-shown) {color:white}
+#work:empty { min-height:80vh }
 #work { --gap:clamp(16px,1.75vw,30px) }
 .grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) }
 .work-card { position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(150deg,#1b1a30,#151526);border:1px solid var(--line);border-radius:19px;transition:transform .3s,border-color .25s }
@@ -23,7 +24,7 @@
 .cover { position:relative;aspect-ratio:1.85;overflow:hidden;border-radius:18px 18px 0 0;background:#151525 }
 .cover>img,.poster,.study-art { height:100%;width:100%;object-fit:cover;transition:transform .5s }
 .work-card:hover .cover>img,.work-card:hover .poster,.work-card:hover .study-art { transform:scale(1.045) }
-.pixel-forge .cover>img {object-position:50% 60%}
+.pixel-forge .cover>img {object-position:50% 0%}
 .paper-days .cover>img {object-position:50% 54%}
 .temple .cover>img {scale:1.14;filter:brightness(1.65)}
 .nihongo .cover>img {scale:1.15}

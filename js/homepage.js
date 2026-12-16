@@ -32,7 +32,11 @@
   window.addEventListener('scroll', highlight, { passive: true });
   highlight();
   if (location.hash === '#farewell') $('.extras').open = true;
-  $('.extras').ontoggle = e => { if (!e.target.open) $('#farewell').pause(); };
+  $('.extras').ontoggle = e => {
+    const video = $('#farewell');
+    if (e.target.open) video.poster = video.dataset.poster;
+    else video.pause();
+  };
 
   const games = projects.filter(project => project.links.play);
   let index = 0;
@@ -49,7 +53,8 @@
     const game = games[index];
     screen.href = $('.a-key').href = game.links.play;
     const art = screen.querySelector('img');
-    art.src = 'image/homepage/' + game.cover + '.webp';
+    const src = 'image/thumbs/' + game.cover + '.webp';
+    if (art.getAttribute('src') !== src) art.src = src;
     art.alt = copy(...game.title);
     art.style.objectPosition = '50% ' + (game.crop || '50%');
     screen.title = $('.a-key').title = copy('试玩', 'Play ') + art.alt;

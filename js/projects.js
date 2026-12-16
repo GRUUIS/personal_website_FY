@@ -44,9 +44,17 @@
     if (url.protocol !== 'file:') history.replaceState(null,'',url);
     render();
   }
-  function cover(p) {
+  const covers = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.src = target.dataset.src;
+      covers.unobserve(target);
+    }
+  }, {rootMargin: '200px 0px'});
+  function cover(p, preview = false) {
     if (p.poster) return '<div class="poster">' + p.poster + '</div>';
-    const image = '<img src="image/homepage/' + p.cover + '.webp" alt="" loading="lazy">';
+    const folder = p.links.play && !preview ? 'thumbs' : 'homepage';
+    const image = `<img ${preview ? 'src' : 'data-src'}="image/${folder}/${p.cover}.webp" alt="" decoding="async">`;
     return p.id === 'fgo' ? '<div class="study-art"><b>Fate/<br>Grand Order</b>' + image + '</div>' : image;
   }
   function actions(p) {
@@ -88,12 +96,14 @@
     more.setAttribute('aria-expanded', expanded);
     work.className = view;
     observer.disconnect();
+    covers.disconnect();
     if (!matches.length) {
       work.innerHTML = '<div class="empty">' + t(['没有匹配的作品。','No projects match. ']) + '<button id="reset">' + t(['清除筛选','Clear filters']) + '</button></div>';
       return;
     }
     if (view === 'map') return renderMap();
     work.innerHTML = (more.hidden || expanded ? matches : matches.slice(0,6)).map(card).join('');
+    work.querySelectorAll('img[data-src]').forEach(image => covers.observe(image));
   }
 
   // Map each project's design topics on the left and its available materials on the right.
@@ -168,7 +178,7 @@
       <span>${selected+1} / ${sequence.length}</span><button data-dir="1" aria-label="${t(['下一个','Next'])}">${icon('chevron-right')}</button>`;
     dialog.innerHTML = `<div class="preview-wrap ${p.id}">
       <div class="preview-nav">${nav}<button id="close-preview" autofocus aria-label="${t(['关闭','Close'])}">${icon('x')}</button></div>
-      <div class="preview-art">${cover(p)}</div>
+      <div class="preview-art">${cover(p, true)}</div>
       ${p.links.play ? '<button id="swap-art" aria-pressed="false">' + t(['查看实机画面','See gameplay']) + '</button>' : ''}
       <div class="preview-body" aria-live="polite">
         <div class="meta">${p.areas.map(key => t(topics[key])).join(' / ')}　·　${t(p.meta)}</div>
@@ -182,7 +192,7 @@
         const gameplay = swap.getAttribute('aria-pressed') === 'false';
         swap.setAttribute('aria-pressed', gameplay);
         swap.textContent = gameplay ? t(['查看概念封面','See cover']) : t(['查看实机画面','See gameplay']);
-        $('.preview-art img').src = gameplay ? 'image/cases/' + p.id + '-play.png' : 'image/homepage/' + p.cover + '.webp';
+        $('.preview-art img').src = gameplay ? 'image/thumbs/' + p.id + '-play.webp' : 'image/homepage/' + p.cover + '.webp';
       };
     }
     if (!dialog.open) dialog.showModal();

@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="css/play-notes.css">
   <script defer src="js/portfolio-data.js"></script>
   <script defer src="js/projects.js"></script>
-  <script defer src="js/play-notes.js"></script>
   <script defer src="js/homepage.js"></script>
+  <script defer fetchpriority="low" src="js/play-notes.js"></script>
 </head>
 <body data-lang="zh">
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="display:none"><!-- Lucide icons, ISC and MIT. See lucide-LICENSE.txt. -->
@@ -84,13 +84,16 @@
         <div class="arcade" role="group" aria-label="Playable games">
           <div class="scene">
             <div class="orbit" aria-hidden="true"><i></i></div>
-            <img class="float star" alt="" src="image/homepage/star.webp">
-            <img class="float heart" alt="" src="image/homepage/heart.webp">
-            <img class="float cross" alt="" src="image/homepage/cross.webp">
+            <img class="float star" alt="" src="image/thumbs/star.webp">
+            <img class="float heart" alt="" src="image/thumbs/heart.webp">
+            <img class="float cross" alt="" src="image/thumbs/cross.webp">
             <div class="device">
-              <img class="shell" src="image/homepage/handheld.webp" width="2040" height="1320" alt="" fetchpriority="high">
+              <img class="shell" src="image/thumbs/handheld-850.webp"
+                   srcset="image/thumbs/handheld-850.webp 850w, image/thumbs/handheld-1360.webp 1360w, image/homepage/handheld.webp 2040w"
+                   sizes="(max-width: 740px) min(85.44vw, 430px), min(45vw, 678px)"
+                   width="2040" height="1320" alt="" fetchpriority="high">
               <a id="screen" href="games/pixel-forge/index.html" target="_blank" rel="noreferrer">
-                <img src="image/homepage/branding-pixel-forge-poster.webp" alt="Pixel Forge" fetchpriority="high">
+                <img src="image/thumbs/branding-pixel-forge-poster.webp" alt="Pixel Forge" fetchpriority="high">
                 <span>▶ PRESS START</span>
               </a>
               <button class="key pad-left" data-step="-1" tabindex="-1"></button>
@@ -284,7 +287,7 @@
             <a href="https://github.com/GRUUIS/Perception-s-Vis" target="_blank" rel="noreferrer"><span data-zh="声音和画面的数据可视化" data-en="Visualising sound and images">声音和画面的数据可视化</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <a href="html/project_page.html"><span data-zh="旧版作品页" data-en="Archive">旧版作品页</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           </div>
-          <video id="farewell" controls preload="none" playsinline poster="image/homepage/gameplay-splatoon-power.webp" src="video/vemmo.mp4"></video>
+          <video id="farewell" controls preload="none" playsinline data-poster="image/homepage/gameplay-splatoon-power.webp" src="video/vemmo.mp4"></video>
         </div>
       </details>
     </section>
