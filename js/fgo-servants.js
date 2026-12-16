@@ -1,4 +1,4 @@
-[
+const fgoServants = [
   {
     "id": 100100,
     "collectionNo": 2,
@@ -215,4 +215,4 @@
     "source": "https://api.atlasacademy.io/nice/NA/servant/1",
     "analysisZh": "分析：角色外观、故事进度与战斗能力共同承载成长，让陪伴感拥有可见的节点。"
   }
-]
+];

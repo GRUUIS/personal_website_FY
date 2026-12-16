@@ -16,7 +16,6 @@ SOURCES = [
     "image/cases/ganle-analysis.jpg",
     "image/cases/planner-play.png",
     "image/hero/PixelNihongoImg1.png",
-    "image/projects/correction/corrector-gameplay.png",
     "image/projects/vr/VR_Unity_VolunteerRelated_00.png",
     "image/projects/ue/VR_pianoKeys.png",
     "image/projects/ue/UE_Blueprint_Piano_02.png",

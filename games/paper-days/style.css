@@ -72,6 +72,68 @@ main {
     padding: 8px 12px 24px;
 }
 
+.local-launch:not([hidden]) {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    width: min(720px, 100%);
+    margin-top: 4vh;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 0 18px 55px rgba(63, 43, 25, 0.14);
+}
+
+.local-launch:not([hidden]) ~ * {
+    display: none;
+}
+
+.local-launch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.local-launch > div {
+    padding: clamp(22px, 4vw, 38px);
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+.local-launch h1 {
+    margin: 0 0 16px;
+    font: 700 2rem/1.3 "STKaiti", "KaiTi", serif;
+}
+
+.local-launch h2 {
+    margin: 24px 0 6px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 1.05rem;
+}
+
+.local-launch p { margin: 0; }
+.local-launch ul { margin: 10px 0 18px; padding-left: 20px; }
+.local-launch code { overflow-wrap: anywhere; }
+.local-launch a,
+.local-launch button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.local-launch button { background: transparent; color: var(--accent); }
+.local-launch :is(a,button):hover { background: var(--ink); border-color: var(--ink); color: white; }
+#file-status { margin-top: 10px; font-size: 0.83rem; color: var(--muted); }
+
 .game-shell {
     position: relative;
     width: min(540px, calc(100vw - 24px), calc((100dvh - 154px) * 0.5625));
@@ -167,6 +229,9 @@ main {
 }
 
 @media (max-width: 560px) {
+    .local-launch:not([hidden]) { grid-template-columns: 1fr; margin: 0; }
+    .local-launch img { height: 130px; object-position: center 52%; }
+
     .game-header {
         min-height: 72px;
     }

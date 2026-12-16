@@ -299,6 +299,6 @@ FGO日服官方帮助记载AP为5分钟恢复1点。网页中的6分钟是原笔
 - FGO官方入门指南，编队、职阶与好友支援：https://www.fate-go.jp/howto/manual/3.html
 - FGO日服官方帮助，AP与相关系统说明：https://webview.fate-go.jp/webview/help/
 - Atlas Academy API文档：https://api.atlasacademy.io/docs
-- 各从者基础记录与卡面源URL：网页随附的 `js/fgo-servants.json`。
+- 各从者基础记录与卡面源URL：网页随附的 `js/fgo-servants.js`。
 
 官方日服说明与NA数据分别用于机制参考及从者样本，不将不同服务器的细则合并。查阅日期：2026-10-29。图像版权归原权利方，本专题为个人学习与设计分析。

@@ -159,7 +159,7 @@
   $('sessionTools').classList.toggle('testing',testMode);$('testLabel').classList.toggle('hidden',!testMode);$('returnSaveButton').classList.toggle('hidden',!testMode);$('freshTestButton').textContent=testMode?'重新测试':'从1级测试';
   $('freshTestButton').onclick=()=>{const url=new URL(location.href);url.searchParams.set('test','1');url.searchParams.set('reset','1');location.assign(url);};
   $('returnSaveButton').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('test');url.searchParams.delete('reset');location.assign(url);};
-  document.querySelector('.brand').href=testMode?'./?test=1':'./';
+  if(testMode)document.querySelector('.brand').href='./index.html?test=1';
   $('newJourneyButton').textContent='重玩关卡（保留解锁）';
   document.addEventListener('pointerdown',()=>audio.unlock(),{once:true});document.addEventListener('keydown',()=>audio.unlock(),{once:true});
   function releaseStick(){stick={x:0,y:0};$('joystickStick').style.transform='translate(0,0)';}

@@ -1,10 +1,10 @@
-(() => {
+((servants) => {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   let lang = localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'zh';
   const tr = (zh, en) => lang === 'zh' ? zh : en;
   const name = s => lang === 'zh' ? s.nameZh : s.nameEn;
-  let servants = [], classSelection = 'saber', filter = 'all', loop = 'power', loopStep = 0, openServant = null, artStage = 0;
+  let classSelection = 'saber', filter = 'all', loop = 'power', loopStep = 0, openServant = null, artStage = 0;
   const classes = {
     saber:['剑士','Saber','剑',20,17,'lancer','archer'], lancer:['枪兵','Lancer','枪',8,53,'archer','saber'], archer:['弓兵','Archer','弓',32,53,'saber','lancer'],
     rider:['骑兵','Rider','骑',69,17,'caster','assassin'], caster:['魔术师','Caster','术',57,53,'assassin','rider'], assassin:['暗杀者','Assassin','杀',82,53,'rider','caster'],
@@ -184,5 +184,5 @@
   $('#servant-dialog').addEventListener('click',e=>{if(e.target===$('#servant-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.chapter-nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}}),{rootMargin:'-15% 0px -60% 0px'});
   $$('main section[id]').forEach(s=>observer.observe(s));
-  fetch('../js/fgo-servants.json').then(r=>r.json()).then(data=>{servants=data;applyLanguage();}).catch(()=>{$('#servant-grid').innerHTML='<p>档案暂未加载，请刷新页面 / Records could not load. Please refresh.</p>';});
-})();
+  applyLanguage();
+})(fgoServants);

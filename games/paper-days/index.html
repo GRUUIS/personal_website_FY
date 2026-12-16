@@ -14,10 +14,27 @@
             <span class="eyebrow">PAPER COLLAGE</span>
             <strong>纸间小日子</strong>
         </div>
-        <a href="../../#projects">返回作品集</a>
+        <a href="../../index.html#projects">返回作品集</a>
     </header>
 
     <main>
+        <section class="local-launch" id="local-launch" hidden aria-labelledby="launch-title">
+            <img src="../../image/homepage/paper-days-poster.webp" alt="" loading="lazy">
+            <div>
+                <h1 id="launch-title">纸间小日子</h1>
+                <a href="https://gruuis.github.io/personal_website_FY/games/paper-days/index.html" target="_blank" rel="noreferrer">在线试玩 ↗</a>
+                <h2>离线游玩</h2>
+                <p>打开 <code>games/paper-days/Build</code> 文件夹，按住 Ctrl（Mac 用 ⌘）同时选择以下两个文件。</p>
+                <ul>
+                    <li>PaperDays.data</li>
+                    <li>PaperDays.wasm</li>
+                </ul>
+                <button type="button" id="choose-build">选择文件并启动</button>
+                <input type="file" id="build-files" accept=".data,.wasm" multiple hidden>
+                <p id="file-status" role="status">游戏文件仅在本机读取，不会上传。</p>
+            </div>
+        </section>
+
         <section class="game-shell" aria-label="纸间小日子 WebGL 游戏">
             <canvas id="unity-canvas" width="540" height="960" tabindex="-1"></canvas>
             <div class="loading" id="loading">
@@ -35,6 +52,7 @@
         </div>
     </main>
 
+    <script src="Build/PaperDays.loader.js"></script>
     <script>
         const canvas = document.querySelector("#unity-canvas");
         const loading = document.querySelector("#loading");
@@ -42,21 +60,20 @@
         const progressCopy = document.querySelector("#progress-copy");
         const loadingTitle = document.querySelector("#loading-title");
         const fullscreenButton = document.querySelector("#fullscreen-button");
-        const buildUrl = "Build";
+        const launch = document.querySelector("#local-launch");
         const config = {
-            dataUrl: buildUrl + "/PaperDays.data",
-            frameworkUrl: buildUrl + "/PaperDays.framework.js",
-            codeUrl: buildUrl + "/PaperDays.wasm",
+            dataUrl: "Build/PaperDays.data",
+            frameworkUrl: "Build/PaperDays.framework.js",
+            codeUrl: "Build/PaperDays.wasm",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "DefaultCompany",
             productName: "Paper Days",
             productVersion: "1.0"
         };
 
-        const loader = document.createElement("script");
-        loader.src = buildUrl + "/PaperDays.loader.js";
-        loader.onload = () => {
-            createUnityInstance(canvas, config, (progress) => {
+        function startGame() {
+            launch.hidden = true;
+            return createUnityInstance(canvas, config, (progress) => {
                 const percent = Math.round(progress * 100);
                 progressBar.style.width = percent + "%";
                 progressCopy.textContent = "加载中 " + percent + "%";
@@ -70,8 +87,30 @@
                 progressCopy.textContent = "请刷新页面重试";
                 loading.classList.add("has-error");
             });
-        };
-        document.body.appendChild(loader);
+        }
+
+        if (location.protocol === "file:") {
+            launch.hidden = false;
+            const picker = document.querySelector("#build-files");
+            document.querySelector("#choose-build").onclick = () => picker.click();
+            picker.onchange = () => {
+                const files = Array.from(picker.files);
+                const data = files.find(file => file.name === "PaperDays.data");
+                const wasm = files.find(file => file.name === "PaperDays.wasm");
+                if (!data || !wasm) {
+                    document.querySelector("#file-status").textContent = "请同时选择 PaperDays.data 和 PaperDays.wasm。";
+                    return;
+                }
+                config.dataUrl = URL.createObjectURL(data);
+                config.codeUrl = URL.createObjectURL(new Blob([wasm], { type: "application/wasm" }));
+                startGame().finally(() => {
+                    URL.revokeObjectURL(config.dataUrl);
+                    URL.revokeObjectURL(config.codeUrl);
+                });
+            };
+        } else {
+            startGame();
+        }
     </script>
 </body>
 </html>

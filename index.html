@@ -1,357 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="俞帆的游戏策划、关卡设计、XR开发与多媒体娱乐作品集。">
-    <title>Fan Yu | Game &amp; XR Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/homepage.css">
-<link rel="stylesheet" href="css/cases.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/fgo-entry.css"></head>
-<body data-lang="zh" class="portfolio-update">
-    <header class="site-header" id="top">
-        <a class="brand" href="#top" aria-label="Fan Yu home">FAN YU.</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-            <a href="#profile" data-en="PROFILE" data-zh="概况">概况</a>
-            <a href="#projects" data-en="WORK" data-zh="作品">作品</a>
-            <a href="#gameplay" data-en="GAMES" data-zh="我玩什么游戏">我玩什么游戏</a>
-            <a href="#skills" data-en="SKILLS" data-zh="技能">技能</a>
-            <a href="#contact" data-en="CONTACT" data-zh="联系">联系</a>
-            <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <p class="eyebrow" data-en="Game systems / Gameplay design / Playable prototypes" data-zh="游戏系统 / 玩法设计 / 可玩原型">游戏系统 / 玩法设计 / 可玩原型</p>
-            <h1 aria-label="Fan Yu">
-                <span>FAN</span>
-                <span class="outline">YU</span>
-                <span>.</span>
-            </h1>
-            <p class="hero-subtitle" data-en="I design game systems and gameplay, turning ideas into rules, playable prototypes and production requirements through game incubation work." data-zh="我专注游戏系统与玩法设计，在小游戏孵化实践中，把创意转化为规则、可玩原型与制作需求。">我专注游戏系统与玩法设计，在小游戏孵化实践中，把创意转化为规则、可玩原型与制作需求。</p>
-            <div class="hero-actions">
-                <a class="text-link" href="#projects" data-en="Selected work" data-zh="查看作品">查看作品</a>
-                <a class="text-link" href="https://github.com/GRUUIS" target="_blank" rel="noreferrer">GitHub</a>
-                <a class="text-link" href="https://space.bilibili.com/48692225" target="_blank" rel="noreferrer">Bilibili</a>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0d1b">
+  <title data-zh="俞帆 Fan Yu · 游戏策划作品集" data-en="Fan Yu · Game Design Portfolio">俞帆 Fan Yu · 游戏策划作品集</title>
+  <meta name="description" content="俞帆的游戏系统与玩法策划作品集。在线试玩原创游戏，探索关卡设计、交互研究、XR 作品与游玩笔记。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/homepage.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/play-notes.css">
+  <script defer src="js/portfolio-data.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/play-notes.js"></script>
+  <script defer src="js/homepage.js"></script>
+</head>
+<body data-lang="zh">
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="display:none"><!-- Lucide icons, ISC and MIT. See lucide-LICENSE.txt. -->
+<symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /><path d="M11 12 5.12 2.2" /><path d="m13 12 5.88-9.8" /><path d="M8 7h8" /><circle cx="12" cy="17" r="5" /><path d="M12 18v-2h-.5" /></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></symbol>
+<symbol id="i-chart-no-axes-combined" viewBox="0 0 24 24"><path d="M12 16v5" /><path d="M16 14v7" /><path d="M20 10v11" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18v3" /><path d="M8 14v7" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></symbol></svg>
+  <a class="skip" href="#projects"><span data-zh="跳到作品" data-en="Skip to projects">跳到作品</span></a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="favicon.svg" width="40" height="40" alt="">FAN YU</a>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#top" aria-current="location"><span data-zh="首页" data-en="Home">首页</span></a>
+        <a href="#projects"><span data-zh="作品集" data-en="Projects">作品集</span></a>
+        <a href="#profile"><span data-zh="关于我" data-en="About">关于我</span></a>
+        <a href="#gameplay"><span data-zh="游玩笔记" data-en="Play notes">游玩笔记</span></a>
+      </nav>
+      <div class="tools">
+        <button id="lang-toggle"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>EN</span></button>
+        <a href="#contact" class="contact-btn"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-zh="联系我" data-en="Contact">联系我</span></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="wrap intro">
+        <div class="bio">
+          <p class="overline"><i></i>GAME DESIGN PORTFOLIO</p>
+          <h1><span>俞帆</span> <em>Fan Yu</em></h1>
+          <p class="role"><span data-zh="游戏系统与玩法策划" data-en="Game Systems &amp; Gameplay Designer">游戏系统与玩法策划</span></p>
+          <p class="line"><span data-zh="我喜欢拆解游戏里的小机制，再把好奇心做成可玩的原型。" data-en="I take games apart to see how they work, then build playable prototypes to explore my own questions.">我喜欢拆解游戏里的小机制，再把好奇心做成可玩的原型。</span></p>
+          <div class="hero-actions">
+            <a class="primary" href="#projects"><span data-zh="探索作品" data-en="Explore work">探索作品</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <a class="social" aria-label="GitHub" title="GitHub" href="https://github.com/GRUUIS" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a class="social" aria-label="Bilibili" title="Bilibili" href="https://space.bilibili.com/48692225" target="_blank" rel="noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3" stroke-width="2.4"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="arcade" role="group" aria-label="Playable games">
+          <div class="scene">
+            <div class="orbit" aria-hidden="true"><i></i></div>
+            <img class="float star" alt="" src="image/homepage/star.webp">
+            <img class="float heart" alt="" src="image/homepage/heart.webp">
+            <img class="float cross" alt="" src="image/homepage/cross.webp">
+            <div class="device">
+              <img class="shell" src="image/homepage/handheld.webp" width="2040" height="1320" alt="" fetchpriority="high">
+              <a id="screen" href="games/pixel-forge/index.html" target="_blank" rel="noreferrer">
+                <img src="image/homepage/branding-pixel-forge-poster.webp" alt="Pixel Forge" fetchpriority="high">
+                <span>▶ PRESS START</span>
+              </a>
+              <button class="key pad-left" data-step="-1" tabindex="-1"></button>
+              <button class="key pad-right" data-step="1" tabindex="-1"></button>
+              <button class="key b-key" data-step="1" tabindex="-1"></button>
+              <a class="key a-key" href="games/pixel-forge/index.html" target="_blank" rel="noreferrer" tabindex="-1"></a>
             </div>
-        </section>
+          </div>
+          <div class="switch">
+            <button data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <div class="slots"></div>
+            <button data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section class="availability section-shell" id="profile">
-            <div class="section-kicker" data-en="Application Snapshot" data-zh="求职信息">求职信息</div>
-            <div class="stat-grid">
-                <article>
-                    <span data-en="Earliest Start" data-zh="最早入职">最早入职</span>
-                    <strong>2026.12</strong>
-                </article>
-                <article>
-                    <span data-en="Internship Length" data-zh="实习时长">实习时长</span>
-                    <strong data-en="3+ months" data-zh="三个月以上">三个月以上</strong>
-                </article>
-                <article>
-                    <span data-en="Attendance" data-zh="每周出勤">每周出勤</span>
-                    <strong data-en="5 days / week" data-zh="5天 / 周">5天 / 周</strong>
-                </article>
-                <article>
-                    <span data-en="Direction" data-zh="意向方向">意向方向</span>
-                    <strong data-en="System / Gameplay Design" data-zh="系统 / 玩法策划">系统 / 玩法策划</strong>
-                </article>
+    <section class="wrap section" id="projects">
+      <div class="work-head">
+        <h2><span data-zh="作品集" data-en="Projects">作品集</span><small>PROJECTS</small></h2>
+        <div class="views" role="group" aria-label="Project views">
+          <button data-view="grid" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg><span data-zh="画廊" data-en="Gallery">画廊</span></button>
+          <button data-view="map" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><span data-zh="图谱" data-en="Map">图谱</span></button>
+          <button data-view="list" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-zh="列表" data-en="List">列表</span></button>
+        </div>
+      </div>
+      <div class="work-tools">
+        <div class="filters" role="group" aria-label="Project filters"></div>
+        <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <div id="results" class="sr" role="status"></div>
+      <div id="work"></div>
+      <button id="more"></button>
+      <dialog id="preview" aria-labelledby="preview-title"></dialog>
+    </section>
+
+    <section class="wrap section" id="profile">
+      <div class="profile-heading">
+        <h2><span data-zh="关于我" data-en="About me">关于我</span><small>ABOUT ME</small></h2>
+        <div class="profile-jumps">
+          <a href="#education"><span data-zh="教育与奖项" data-en="Education &amp; awards">教育与奖项</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a href="#skills"><span data-zh="技能与工具" data-en="Skills &amp; tools">技能与工具</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+      </div>
+      <div class="profile-content">
+        <div class="story">
+          <h3><span data-zh="我习惯先当玩家，再当策划。" data-en="I start as a player.">我习惯先当玩家，再当策划。</span></h3>
+          <p><span data-zh="在《斯普拉遁》里，我总想知道，为什么只改变脚下一小片墨水，就能让人临时改道？于是我在 Unity 里做了一个移动实验，把行走、游动和攀墙放到一起试。" data-en="How can a splash of ink underfoot change the route I take in Splatoon? That question took me into Unity to prototype walking, swimming and climbing in a single space.">在《斯普拉遁》里，我总想知道，为什么只改变脚下一小片墨水，就能让人临时改道？于是我在 Unity 里做了一个移动实验，把行走、游动和攀墙放到一起试。</span></p>
+          <p><span data-zh="我在香港理工大学读创新多媒体娱乐硕士，关注一条规则如何改变玩家的选择，也喜欢用 Unity、UE 和网页原型把这些选择做出来。" data-en="I study Innovative Multimedia Entertainment at The Hong Kong Polytechnic University. I use Unity, Unreal and the web to explore how rules shape the choices players make.">我在香港理工大学读创新多媒体娱乐硕士，关注一条规则如何改变玩家的选择，也喜欢用 Unity、UE 和网页原型把这些选择做出来。</span></p>
+          <a class="text-link" href="https://github.com/GRUUIS/SplatoonInkPrototype" target="_blank" rel="noreferrer"><span data-zh="墨水移动实验" data-en="Ink movement study">墨水移动实验</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <div class="timeline">
+          <article>
+            <time>2026.09.02 — 2026.12.09</time>
+            <h3><span data-zh="友谊时光 · 游戏系统策划实习生" data-en="FriendTimes · Game System Design Intern">友谊时光 · 游戏系统策划实习生</span></h3>
+            <p><span data-zh="在苏州沁游网络科技有限公司（友谊时光），我用 Unity 和 HTML 做休闲游戏原型，写界面和动效需求，也跟进版本验收。" data-en="At FriendTimes, I built casual game prototypes in Unity and HTML, wrote UI and animation specs, and checked new builds.">在苏州沁游网络科技有限公司（友谊时光），我用 Unity 和 HTML 做休闲游戏原型，写界面和动效需求，也跟进版本验收。</span></p>
+            <p><span data-zh="做收集关卡时，我发现有几关直接点完目标就能过，暂存格成了摆设。我把部分目标放到其他物件下面，让玩家先想好移开哪件、放在哪里。之后我用自动模拟检查，不看广告有没有办法通关。" data-en="In a collection prototype, I could clear several levels without using the spare slots. I moved some targets behind other items so players had to decide what to move first and where to put it. I also ran simulations to look for a way through without ad rewards.">做收集关卡时，我发现有几关直接点完目标就能过，暂存格成了摆设。我把部分目标放到其他物件下面，让玩家先想好移开哪件、放在哪里。之后我用自动模拟检查，不看广告有没有办法通关。</span></p>
+            <a href="cases/internship.html" class="text-link"><span data-zh="查看原型、关卡与验收记录" data-en="Read my design and testing notes">查看原型、关卡与验收记录</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+          <article><time>2026.07 — 2026.08</time>
+            <h3><span data-zh="香港理工大学 · XR 开发实习生" data-en="PolyU · XR Development Intern">香港理工大学 · XR 开发实习生</span></h3>
+            <p><span data-zh="文化和艺术科技研究中心。另以志愿者身份参与广彩瓷器 VR 项目，负责交互与 API 接入。" data-en="Research Centre for Cultural and Art Technology. I also volunteered on a Cantonese porcelain VR project, working on interactions and API integration.">文化和艺术科技研究中心。另以志愿者身份参与广彩瓷器 VR 项目，负责交互与 API 接入。</span></p>
+          </article>
+        </div>
+      </div>
+
+      <section id="education">
+        <h2><span data-zh="教育与奖项" data-en="Education &amp; awards">教育与奖项</span><small>EDUCATION &amp; AWARDS</small></h2>
+        <div class="academic">
+          <a class="champion" href="https://www.lib.polyu.edu.hk/news/2026-08-03/celebrating-winners-202526-metaverse-ai-contest" target="_blank" rel="noreferrer">
+            <div class="award-heading">
+              <div>
+                <time datetime="2026-07">2026.07</time>
+                <h3><span data-zh="团队冠军" data-en="Team champion">团队冠军</span></h3>
+              </div>
+              <img loading="lazy" src="image/homepage/trophy.webp" alt="">
             </div>
-        </section>
-
-        <section class="profile section-shell">
-            <div class="split-heading">
-                <p class="eyebrow" data-en="About" data-zh="关于">关于</p>
-                <h2 data-en="Turning design intent into playable rules." data-zh="让设计意图成为可以体验的规则。">让设计意图成为可以体验的规则。</h2>
-            </div>
-            <div class="profile-grid">
-                <article class="text-panel">
-                    <h3 data-en="Current Focus" data-zh="当前定位">当前定位</h3>
-                    <p data-en="I am pursuing an MSc in Innovative Multimedia Entertainment at PolyU and interning in game system design at FriendTimes. My focus is gameplay loops, system rules, onboarding and production handoff, supported by Unity, Unreal Engine and H5 prototyping." data-zh="香港理工大学创新多媒体娱乐硕士在读，现于友谊时光游戏孵化部门担任游戏系统策划实习生。关注玩法循环、系统规则、新手体验与跨职能需求交付，具备 Unity、Unreal Engine 与 H5 原型经验。">香港理工大学创新多媒体娱乐硕士在读，现于友谊时光游戏孵化部门担任游戏系统策划实习生。关注玩法循环、系统规则、新手体验与跨职能需求交付，具备 Unity、Unreal Engine 与 H5 原型经验。</p>
-                </article>
-                <article class="text-panel">
-                    <h3 data-en="Experience &amp; Awards" data-zh="经历与奖项">经历与奖项</h3>
-                    <ul class="clean-list">
-                        <li class="experience-item">
-                            <div class="experience-title">
-                                <strong data-en="FriendTimes Inc. · Game Incubation Department" data-zh="苏州沁游网络科技有限公司（友谊时光） · 游戏孵化部门">苏州沁游网络科技有限公司（友谊时光） · 游戏孵化部门</strong>
-                                <time data-zh="2026.09 — 至今" data-en="2026.09 — Present">2026.09 — 至今</time>
-                            </div>
-                            <span data-en="Game System Design Intern" data-zh="游戏系统策划实习生">游戏系统策划实习生</span>
-                            <ul><li data-zh="参与休闲小游戏的新手引导、局内与结算 UI、玩法手感及广告入口设计，并对接程序、美术进行迭代验收。" data-en="Worked on onboarding, gameplay and results UI, game feel and ad touchpoints, coordinating iteration and acceptance with programmers and artists.">参与休闲小游戏的新手引导、局内与结算 UI、玩法手感及广告入口设计，并对接程序、美术进行迭代验收。</li><li data-zh="制作 H5 / Unity 玩法原型，开展竞品体验与系统拆解，编写规则、界面和动效需求。" data-en="Created H5 / Unity prototypes, studied competitors and systems, and documented rules, interfaces and motion requirements.">制作 H5 / Unity 玩法原型，开展竞品体验与系统拆解，编写规则、界面和动效需求。</li></ul><a class="internship-link" href="cases/internship.html" data-zh="查看实习案例 →" data-en="Read internship case →">查看实习案例 →</a></li>
-                        <li data-en="XR Development Intern, PolyU Research Centre for Cultural and Art Technology, 2026.07 - 2026.08" data-zh="香港理工大学文化和艺术科技研究中心 XR开发实习生，2026.07 - 2026.08">香港理工大学文化和艺术科技研究中心 XR开发实习生，2026.07 - 2026.08</li>
-                        <li data-en="PolyU AIGC Cantonese porcelain VR project volunteer, Unity VR / Meta SDK / API integration" data-zh="香港理工大学 AIGC瓷器VR项目志愿者，参与 Unity VR、Meta SDK 与 API 接入">香港理工大学 AIGC瓷器VR项目志愿者，参与 Unity VR、Meta SDK 与 API 接入</li>
-                        <li data-en="Entrance scholarship, Dean's List, TOEFL 96" data-zh="入学奖学金、Dean's List、TOEFL 96">入学奖学金、Dean's List、TOEFL 96</li>
-                    </ul>
-                </article>
-            <article class="text-panel">
-                    <h3 data-en="Education" data-zh="教育背景">教育背景</h3>
-                    <ul class="clean-list">
-                        <li data-en="The Hong Kong Polytechnic University, MSc Innovative Multimedia Entertainment, 2025.09 - 2027.03, GPA 3.6/4" data-zh="香港理工大学，创新多媒体娱乐硕士，2025.09 - 2027.03，GPA 3.6/4">香港理工大学，创新多媒体娱乐硕士，2025.09 - 2027.03，GPA 3.6/4</li>
-                        <li data-en="Duke University, BA Digital Media / Interdisciplinary Studies, 2021.08 - 2025.05, GPA 3.5/4" data-zh="Duke University，数字媒体 / 跨学科研究本科，2021.08 - 2025.05，GPA 3.5/4">Duke University，数字媒体 / 跨学科研究本科，2021.08 - 2025.05，GPA 3.5/4</li>
-                        <li data-en="Duke Kunshan University, Digital Media, top 30% in semester GPA (Fall 2023, Spring 2024), GPA 3.59/4" data-zh="昆山杜克大学，数字媒体本科，学期年级前30%（2023秋季、2024春季），GPA 3.59/4">昆山杜克大学，数字媒体本科，学期年级前30%（2023秋季、2024春季），GPA 3.59/4</li>
-                    </ul>
-                </article>
-                </div>
-        </section>
-
-        <section class="projects section-shell" id="projects">
-            <div class="split-heading">
-                <p class="eyebrow" data-en="Selected Work" data-zh="精选作品">精选作品</p>
-                <h2 data-en="Playable prototypes, level design and systems research." data-zh="玩法原型、关卡设计与系统研究。">玩法原型、关卡设计与系统研究。</h2>
-            </div>
-
-            <div class="filter-bar" aria-label="Project filters">
-                <button class="filter-button is-active" data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button class="filter-button" data-zh="系统与玩法" data-en="Systems &amp; gameplay" type="button" data-filter="game" aria-pressed="false">系统与玩法</button><button class="filter-button" data-zh="关卡与任务" data-en="Levels &amp; quests" type="button" data-filter="level" aria-pressed="false">关卡与任务</button><button class="filter-button" data-zh="研究与工具" data-en="Research &amp; tools" type="button" data-filter="research" aria-pressed="false">研究与工具</button><button class="filter-button" data-zh="XR" data-en="XR" type="button" data-filter="xr" aria-pressed="false">XR</button></div>
-
-            <div class="project-grid">
-<article class="project-card fgo-project" data-category="research game"><div class="fgo-cover"><span>Fate,<br>through<br>systems.</span><img src="image/homepage/fgo-saber-1.webp" alt="FGO Saber 卡面" loading="lazy" decoding="async" width="512" height="724"></div><div><span class="project-type" data-zh="交互研究 / 系统与角色设计" data-en="Interactive study / Systems &amp; characters">交互研究 / 系统与角色设计</span><h3  data-zh="FGO · 系统观察室" data-en="FGO · Systems Observatory">FGO · 系统观察室</h3><p  data-zh="从手写笔记到可探索的研究专题：职阶相性、真实从者卡面、成长双循环、资源节奏实验，以及可以点选操作的好友支援流程。" data-en="Explore class affinity, real Servant art, two progression loops, an economy experiment and a hands-on friendship/support flow, developed from handwritten study notes.">从手写笔记到可探索的研究专题：职阶相性、真实从者卡面、成长双循环、资源节奏实验，以及可以点选操作的好友支援流程。</p><div class="card-actions"><a href="cases/fgo.html" data-zh="进入交互专题 →" data-en="Explore the interactive study →">进入交互专题 →</a><a href="cases/fgo.html#support" data-zh="好友界面演示" data-en="Try the support flow">好友界面演示</a></div></div></article>
-                <article class="project-card playable-card" data-category="game">
-                    <img src="image/homepage/branding-pixel-forge-poster.webp" alt="像素造物师 Pixel Forge 游戏封面" loading="lazy" decoding="async" width="640" height="960">
-                    <div>
-                        <span class="project-type" data-en="Playable H5 Prototype / System Design" data-zh="可玩 H5 原型 / 系统策划">可玩 H5 原型 / 系统策划</span>
-                        <h3 data-en="Pixel Forge" data-zh="像素造物师 Pixel Forge">像素造物师 Pixel Forge</h3>
-                        <p data-en="A ten-stage action prototype built around drawing and collecting your own pixel weapons. Weapon types, elemental mixes, terrain reactions, loadouts, rewards, and progression form a complete playable loop." data-zh="围绕“绘制并收藏自己的像素武器”构建的十关动作原型。武器类型、元素混色、地形反应、关前选装、奖励与成长共同组成完整可玩循环。">围绕“绘制并收藏自己的像素武器”构建的十关动作原型。武器类型、元素混色、地形反应、关前选装、奖励与成长共同组成完整可玩循环。</p>
-                        <div class="card-actions"><a class="play-link" href="games/pixel-forge/" target="_blank" rel="noreferrer" data-en="Play in browser ↗" data-zh="立即试玩 ↗">立即试玩 ↗</a>
-                    <a href="cases/pixel-forge.html" data-zh="查看设计案例" data-en="Read design case">查看设计案例</a></div></div>
-                </article>
-
-                <article class="project-card playable-card paper-card" data-category="game">
-                    <img src="image/homepage/paper-days-poster.webp" alt="纸间小日子报纸拼贴游戏封面" loading="lazy" decoding="async" width="540" height="960">
-                    <div>
-                        <span class="project-type" data-en="Playable WebGL Prototype / Casual System Design" data-zh="可玩 WebGL 原型 / 休闲系统策划">可玩 WebGL 原型 / 休闲系统策划</span>
-                        <h3 data-en="Paper Days" data-zh="纸间小日子 Paper Days">纸间小日子 Paper Days</h3>
-                        <p data-en="A portrait-format casual collage prototype about browsing newspapers, tearing paper, arranging layered compositions, and keeping finished pieces in a drawable journal. Five themes progress from simple color matching to structured multi-layer scenes." data-zh="竖屏报纸拼贴休闲原型。玩家翻阅彩色报纸、撕取纸片、自由叠贴与裁纸，并把完成的作品收藏进可画画和写字的手账；五个主题从简单配色逐步过渡到多层结构构图。">竖屏报纸拼贴休闲原型。玩家翻阅彩色报纸、撕取纸片、自由叠贴与裁纸，并把完成的作品收藏进可画画和写字的手账；五个主题从简单配色逐步过渡到多层结构构图。</p>
-                        <div class="card-actions"><a class="play-link" href="games/paper-days/" target="_blank" rel="noreferrer" data-en="Play WebGL build ↗" data-zh="立即试玩 WebGL ↗">立即试玩 WebGL ↗</a>
-                    <a href="cases/paper-days.html" data-zh="查看设计案例" data-en="Read design case">查看设计案例</a></div></div>
-                </article>
-
-                <article class="project-card playable-card" data-category="game">
-                    <img src="image/homepage/images-poster.webp" alt="喵将对决 Pawjong 游戏封面" loading="lazy" decoding="async" width="960" height="540">
-                    <div>
-                        <span class="project-type" data-en="Playable H5 Prototype / Multiplayer Rules" data-zh="可玩 H5 原型 / 多人规则">可玩 H5 原型 / 多人规则</span>
-                        <h3 data-en="Pawjong" data-zh="喵将对决 Pawjong">喵将对决 Pawjong</h3>
-                        <p data-en="A cat-themed card-battle prototype inspired by mahjong combinations. Across eight rounds, players build pairs, sequences, triplets, or quads, push score multipliers, and compete through a clear turn-based flow." data-zh="以麻将组合为灵感的猫咪卡牌对战原型。玩家在八巡对局中组成对子、顺子、刻子或杠，经营连续得分倍率，并通过清晰的回合流程展开对抗。">以麻将组合为灵感的猫咪卡牌对战原型。玩家在八巡对局中组成对子、顺子、刻子或杠，经营连续得分倍率，并通过清晰的回合流程展开对抗。</p>
-                        <div class="card-actions"><a class="play-link" href="games/pawjong/" target="_blank" rel="noreferrer" data-en="Play in browser ↗" data-zh="立即试玩 ↗">立即试玩 ↗</a>
-                    <a href="cases/pawjong.html" data-zh="查看设计案例" data-en="Read design case">查看设计案例</a></div></div>
-                </article>
-
-                <article class="project-card" data-category="level"><img src="image/homepage/cases-temple.webp" alt="荒寺夜钟：义庄疑案" loading="lazy" decoding="async" width="960" height="540"><div><span class="project-type" data-zh="灰盒 Demo / 关卡与任务" data-en="Greybox demo / Level &amp; quest design">灰盒 Demo / 关卡与任务</span><h3 data-zh="荒寺夜钟：义庄疑案" data-en="Night Bell at the Abandoned Temple">荒寺夜钟：义庄疑案</h3><p data-zh="以声音串联调查、机关与战斗风险的第三人称灰盒。包含动线、任务流程、敌人教学与终局选择的设计文档和完整录屏。" data-en="A third-person greybox connecting investigation, mechanisms and combat through sound, with flow documents and a full walkthrough.">以声音串联调查、机关与战斗风险的第三人称灰盒。包含动线、任务流程、敌人教学与终局选择的设计文档和完整录屏。</p><div class="card-actions"><a href="cases/temple.html" data-zh="查看案例与材料 →" data-en="View case and materials →">查看案例与材料 →</a></div></div></article><article class="project-card" data-category="research"><img src="image/homepage/cases-ganle-analysis.webp" alt="竞品研究与系统策划" loading="lazy" decoding="async" width="960" height="540"><div><span class="project-type" data-zh="研究文档 / PDF 与原文件" data-en="Research / PDFs and source files">研究文档 / PDF 与原文件</span><h3 data-zh="竞品研究与系统策划" data-en="Game Research &amp; System Specifications">竞品研究与系统策划</h3><p data-zh="两份商业化体验分析、三份系统拆解稿及脑图材料，展示从玩家体验到界面状态和规则文档的整理过程。" data-en="Two monetization analyses, three system studies and maps connect player experience to interface states and documented rules.">两份商业化体验分析、三份系统拆解稿及脑图材料，展示从玩家体验到界面状态和规则文档的整理过程。</p><div class="card-actions"><a href="cases/research.html" data-zh="查看案例与材料 →" data-en="View case and materials →">查看案例与材料 →</a></div></div></article><article class="project-card" data-category="research"><img src="image/homepage/cases-planner-play.webp" alt="System Planner 策划工作台" loading="lazy" decoding="async" width="960" height="667"><div><span class="project-type" data-zh="策划工具 / 可运行原型" data-en="Design tool / Working prototype">策划工具 / 可运行原型</span><h3 data-zh="System Planner 策划工作台" data-en="System Planner">System Planner 策划工作台</h3><p data-zh="把界面、页面状态、交互预览、脑图和系统说明组织在同一工作台中。提供浏览器体验、离线版与交互示例。" data-en="A workbench for screens, states, interaction previews, maps and specifications, with a browser app and offline download.">把界面、页面状态、交互预览、脑图和系统说明组织在同一工作台中。提供浏览器体验、离线版与交互示例。</p><div class="card-actions"><a href="cases/system-planner.html" data-zh="查看案例与材料 →" data-en="View case and materials →">查看案例与材料 →</a></div></div></article><article class="project-card" data-category="game">
-                <img src="image/homepage/hero-PixelNihongoImg1.webp" alt="Pixel Nihongo gameplay preview" loading="lazy" decoding="async" width="960" height="545">
+            <div class="contest">2025/26 Metaverse + AI Contest</div>
+            <p data-zh="香港理工大学包玉刚图书馆与电子计算学系" data-en="PolyU Pao Yue-kong Library and Department of Computing">香港理工大学包玉刚图书馆与电子计算学系</p>
+            <div class="winner"><small data-zh="获奖作品 · 四人团队 VR 游戏" data-en="Winning VR game · Team of four">获奖作品 · 四人团队 VR 游戏</small>Ecce Homo: The Last Lucid Dream</div>
+            <span class="text-link"><span data-zh="查看获奖公告" data-en="View award announcement">查看获奖公告</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <div class="credentials">
+            <ol class="degrees">
+              <li>
                 <div>
-                    <p class="eyebrow">Capstone / Unity / Aseprite</p>
-                    <h3 data-en="Pixel Nihongo: game-based Japanese learning" data-zh="毕业设计 Pixel Nihongo：电子游戏与语言习得的结合">毕业设计 Pixel Nihongo：电子游戏与语言习得的结合</h3>
-                    <p data-en="A solo undergraduate demo inspired by Chants of Sennaar and Octopath Traveler. It combines HD-2D pixel visuals, Japanese verb-conjugation combat, vocabulary learning, speech-recognition pronunciation practice, and cultural context." data-zh="本科毕设单人 demo，从《巴别塔圣歌》和《歧路旅人》中汲取灵感，尝试将 HD-2D 像素视觉、日语动词变式战斗、词汇学习、语音识别发音练习与文化语境整合成可玩的学习体验。">
-                        本科毕设单人 demo，从《巴别塔圣歌》和《歧路旅人》中汲取灵感，尝试将 HD-2D 像素视觉、日语动词变式战斗、词汇学习、语音识别发音练习与文化语境整合成可玩的学习体验。
-                    </p>
-                    <a class="text-link" href="https://www.bilibili.com/video/BV16ZV1z7EMt/?share_source=copy_web&amp;vd_source=bcd733a58b551ab66d529da37b8fefb5" target="_blank" rel="noreferrer" data-en="Watch demo" data-zh="观看演示">观看演示</a>
+                  <time>2025.09 — 2027.03</time>
+                  <h3 data-zh="香港理工大学" data-en="The Hong Kong Polytechnic University">香港理工大学</h3>
+                  <p data-zh="创新多媒体娱乐硕士" data-en="MSc in Innovative Multimedia Entertainment">创新多媒体娱乐硕士</p>
                 </div>
-            </article>
-
-            <article class="project-card" data-category="game level">
-                    <img src="image/homepage/correction-corrector-gameplay.webp" alt="The Corrector gameplay screenshot" loading="lazy" decoding="async" width="960" height="600">
-                    <div>
-                        <span class="project-type" data-en="2026 Golden Dolphin Game Jam / Unity" data-zh="2026金海豚GameJam / Unity">2026金海豚GameJam / Unity</span>
-                        <h3 data-en="The Corrector" data-zh="更正师">更正师</h3>
-                        <p data-en="A 21-day Game Jam entry built by Yu Fan with AI collaboration. I handled the game concept, narrative system, Unity implementation, UI flow, JSON-driven case structure, generated visual/audio assets, and iteration with AI assistance. Players act as an AI cognition corrector, reviewing human-interaction cases under countdown pressure while their choices reshape trust, world bias, pressure, and the final model report." data-zh="2026金海豚GameJam 21天参赛作品，由个人完成游戏制作，并与AI协作推进策划推演、文本生产、素材与音乐辅助、代码实现和迭代。玩家扮演AI认知更正师，在倒计时压力下复核人际关系案例；选择会改变系统信任、世界偏差、玩家压力和个体状态，并在终局报告中回放玩家如何训练AI理解人类互动。">2026金海豚GameJam 21天参赛作品，由俞帆个人完成游戏制作，并与AI协作推进策划推演、文本生产、素材与音乐辅助、代码实现和迭代。玩家扮演AI认知更正师，在倒计时压力下复核人际关系案例；选择会改变系统信任、世界偏差、玩家压力和个体状态，并在终局报告中回放玩家如何训练AI理解人类互动。</p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="research">
-                    <div class="poster poster-debate" aria-label="Ethics Arena AI debate project graphic">
-                        <span>ETHICS ARENA</span>
-                        <strong>AI × AI<br>DEBATE</strong>
-                    </div>
-                    <div>
-                        <span class="project-type">Next.js / TypeScript / Vertex AI</span>
-                        <h3 data-en="Ethics Arena: AI Debates" data-zh="Ethics Arena：AI 辩论场">Ethics Arena：AI 辩论场</h3>
-                        <p data-en="A multi-agent debate chatroom prototype for moral and ethical dilemmas. It supports evidence search, URL/PDF/image ingestion, embedding-based evidence ranking and claim similarity, plus jury, judge, stance-shift, and postmortem debate modes. The configurable model layer works with Vertex AI Express Mode or OpenRouter." data-zh="围绕道德与伦理困境构建的多智能体辩论聊天室原型。系统支持证据搜索、URL/PDF/图片材料导入、基于嵌入的证据排序与论点相似度分析，并提供陪审团、裁判、立场迁移和赛后复盘等辩论模式；模型层可配置 Vertex AI Express Mode 或 OpenRouter。">围绕道德与伦理困境构建的多智能体辩论聊天室原型。系统支持证据搜索、URL/PDF/图片材料导入、基于嵌入的证据排序与论点相似度分析，并提供陪审团、裁判、立场迁移和赛后复盘等辩论模式；模型层可配置 Vertex AI Express Mode 或 OpenRouter。</p>
-                        <a href="https://github.com/GRUUIS/AIDebates" target="_blank" rel="noreferrer" data-en="View repository" data-zh="查看项目仓库">查看项目仓库</a>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="xr ai">
-                    <img src="image/homepage/vr-VR_Unity_VolunteerRelated_00.webp" alt="Unity VR project" loading="lazy" decoding="async" width="960" height="647">
-                    <div>
-                        <span class="project-type">XR / Unity</span>
-                        <h3 data-en="AIGC Cantonese porcelain in VR" data-zh="香港理工大学文化与科技研究中心 AIGC瓷器VR项目">香港理工大学文化与科技研究中心 AIGC瓷器VR项目</h3>
-                        <p data-en="Unity VR collaboration using Meta SDK for virtual keyboard input, character setup, MR hand-tracking model replacement, rigging, and API integration." data-zh="Unity VR 项目协作，主要使用 Meta SDK 制作虚拟键盘输入、虚拟角色、MR手部追踪模型更换与骨骼绑定，并参与 API 接入。">Unity VR 项目协作，主要使用 Meta SDK 制作虚拟键盘输入、虚拟角色、MR手部追踪模型更换与骨骼绑定，并参与 API 接入。</p>
-                        <a href="https://github.com/GRUUIS/UnityVRDevelopment" target="_blank" rel="noreferrer">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="xr game">
-                    <img src="image/homepage/ue-VR_pianoKeys.webp" alt="PhilosopherVR piano interaction" loading="lazy" decoding="async" width="960" height="577">
-                    <div>
-                        <span class="project-type">UE / OpenXR</span>
-                        <h3>PhilosopherVR</h3>
-                        <p data-en="Master-stage graduation project. I build UE Blueprint logic for VR interactions including piano buttons, correctness checks, audio playback, text display, controller vibration, trophy prompts, and dynamic material instances." data-zh="硕士阶段毕业设计。负责 UE Blueprint VR 交互逻辑，包括钢琴按钮、检查对错、播放音频、显示文本、手柄震动、奖杯拾取提示和 Dynamic Material Instance 应用。">硕士阶段毕业设计。负责 UE Blueprint VR 交互逻辑，包括钢琴按钮、检查对错、播放音频、显示文本、手柄震动、奖杯拾取提示和 Dynamic Material Instance 应用。</p>
-                        <a href="https://github.com/GRUUIS/PhilosophyVR_544" target="_blank" rel="noreferrer">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="level game">
-                    <div class="poster">
-                        <strong data-en="WINNING IS THE TRAP" data-zh="赢了一把">赢了一把</strong>
-                    </div>
-                    <div>
-                        <span class="project-type" data-en="Game Jam / Level Design" data-zh="Game Jam / 关卡策划">Game Jam / 关卡策划</span>
-                        <h3 data-en="Winning Once" data-zh="赢了一把">赢了一把</h3>
-                        <p data-en="A 10-15 minute first-person puzzle/resource-management level set in a late-night pachinko hall. The surface goal is to earn chips and open the exit; the real goal is to recognize the win-induced trap, keep real resources, and find a non-gambling exit." data-zh="Game Jam 单人开发概念，10-15分钟第一人称解谜 / 资源管理 / 叙事压力关卡。表层目标是赚够筹码打开出口，真实目标是识别“赢钱诱导”，保留现实资源并找到非赌博出口。">Game Jam 单人开发概念，10-15分钟第一人称解谜 / 资源管理 / 叙事压力关卡。表层目标是赚够筹码打开出口，真实目标是识别“赢钱诱导”，保留现实资源并找到非赌博出口。</p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="level game">
-                    <img src="image/homepage/ue-UE_Blueprint_Piano_02.webp" alt="Unreal Engine blueprint work" loading="lazy" decoding="async" width="960" height="577">
-                    <div>
-                        <span class="project-type" data-en="UE / Sequencer" data-zh="UE / Sequencer">UE / Sequencer</span>
-                        <h3 data-en="Millennium UE short film" data-zh="千禧年 UE短片">千禧年 UE短片</h3>
-                        <p data-en="Level dressing, Blueprint setup, Niagara effects, and Sequencer camera movement for an Unreal Engine short-film workflow." data-zh="负责关卡搭建、蓝图设置、Niagara效果制作和 Sequencer 相机移动，练习面向短片流程的 UE 场景制作。">负责关卡搭建、蓝图设置、Niagara效果制作和 Sequencer 相机移动，练习面向短片流程的 UE 场景制作。</p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="level game">
-                    <div class="poster poster-light">
-                        <strong>Splatoon 3<br>Yanyun</strong>
-                    </div>
-                    <div>
-                        <span class="project-type" data-en="Level Analysis" data-zh="关卡拆解">关卡拆解</span>
-                        <h3 data-en="Level breakdown: Splatoon 3 and Where Winds Meet" data-zh="关卡拆解：Splatoon 3 与 燕云十六声">关卡拆解：Splatoon 3 与 燕云十六声</h3>
-                        <p data-en="Recreated Splatoon 3's MakoMart as a UE whitebox by scale, then analyzed hotspots and player routes. Also analyzed Where Winds Meet's fishing level through imagery, core mechanics, interaction, and experience flow." data-zh="按比例用 UE 白盒复刻 Splatoon 3 的 MakoMart 地图，分析地图热点和玩家动线；同时对《燕云十六声》碧波垂钓关卡做意象模型、核心玩法、交互和体验流程分析。">按比例用 UE 白盒复刻 Splatoon 3 的 MakoMart 地图，分析地图热点和玩家动线；同时对《燕云十六声》碧波垂钓关卡做意象模型、核心玩法、交互和体验流程分析。</p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="game level">
-                    <img src="image/homepage/game-prototype-PygameBattleImg.webp" alt="Mind Maze game preview" loading="lazy" decoding="async" width="960" height="549">
-                    <div>
-                        <span class="project-type" data-en="2D Pixel / Combat Level" data-zh="2D像素 / 战斗关卡">2D像素 / 战斗关卡</span>
-                        <h3 data-en="Mind Maze" data-zh="心灵迷宫 Mind Maze">心灵迷宫 Mind Maze</h3>
-                        <p data-en="A 2D pixel puzzle platformer about psychological metaphors. I designed and executed two boss-combat levels, including boss forms, attack patterns, and asset collection/production." data-zh="Team NaN 开发的 2D 像素艺术解谜平台游戏，通过隐喻性 Boss 战探索心理主题。我负责两个战斗关卡设计与执行，包括 Boss 形态、攻击方式、素材收集和制作。">Team NaN 开发的 2D 像素艺术解谜平台游戏，通过隐喻性 Boss 战探索心理主题。我负责两个战斗关卡设计与执行，包括 Boss 形态、攻击方式、素材收集和制作。</p>
-                        <a href="https://github.com/GRUUIS/Mind_Maze_NaN" target="_blank" rel="noreferrer">GitHub</a>
-                    <p data-zh="个人职责：两个 Boss 战斗关卡的设计与执行，包括 Boss 形态、攻击方式与素材整合。" data-en="My contribution: design and implementation of two boss encounters, including boss forms, attacks and asset integration.">个人职责：两个 Boss 战斗关卡的设计与执行，包括 Boss 形态、攻击方式与素材整合。</p><div class="card-actions"><a href="docs/legacy/mind-maze-README.md" download data-zh="下载项目说明" data-en="Download project notes">下载项目说明</a></div></div>
-                </article>
-            <article class="project-card" data-category="game level"><div class="poster"><strong>INK / MOVE / CLIMB</strong></div><div><span class="project-type" data-zh="机制研究 / Unity 早期原型" data-en="Mechanic study / Early Unity prototype">机制研究 / Unity 早期原型</span><h3 data-zh="墨水射击与移动实验" data-en="Ink Shooting &amp; Movement Study">墨水射击与移动实验</h3><p data-zh="围绕射击涂地、己方墨水游动与墙面移动探索状态关系和可调参数。当前为机制验证，视觉和任意曲面支持仍有局限。" data-en="Explores shooting, friendly-ink swimming and wall movement through state relationships and tunable parameters. Visual quality and arbitrary surfaces remain limited.">围绕射击涂地、己方墨水游动与墙面移动探索状态关系和可调参数。当前为机制验证，视觉和任意曲面支持仍有局限。</p><div class="card-actions"><a href="https://github.com/GRUUIS/SplatoonInkPrototype" data-zh="查看源码与说明" data-en="View source and notes">查看源码与说明</a><a href="docs/legacy/ink-prototype-README.md" download data-zh="下载项目说明" data-en="Download project notes">下载项目说明</a></div></div></article></div>
-        </section>
-
-        <section class="skills section-shell" id="skills">
-            <div class="split-heading">
-                <p class="eyebrow" data-en="Skills" data-zh="技能">技能</p>
-                <h2 data-en="Tools are grouped by how I actually use them in production." data-zh="技能按实际生产中的使用方式组织。">技能按实际生产中的使用方式组织。</h2>
-            </div>
-            <div class="skills-grid">
-                <article>
-                    <h3 data-en="Engines &amp; Prototyping" data-zh="引擎与原型">引擎与原型</h3>
-                    <p>Unity, Unreal Engine 5 Blueprint, Meta SDK, OpenXR, Codex-assisted interaction demos</p>
-                </article>
-                <article>
-                    <h3 data-en="Design &amp; Planning" data-zh="策划与设计">策划与设计</h3>
-                    <p data-en="Gameplay mechanics, level breakdown, system thinking, interaction flowcharts, documentation" data-zh="玩法机制、关卡拆解、系统思考、交互流程图、过程文档">玩法机制、关卡拆解、系统思考、交互流程图、过程文档</p>
-                </article>
-                <article>
-                    <h3 data-en="Code &amp; Data" data-zh="代码与数据">代码与数据</h3>
-                    <p>Python, C#, Tableau, Excel, Stata, data cleaning and visualization</p>
-                </article>
-                <article>
-                    <h3 data-en="AI Workflow" data-zh="AI工作流">AI工作流</h3>
-                    <p>ComfyUI, Codex, GPT, AIGC workflow testing and documentation</p>
-                </article>
-                <article>
-                    <h3 data-en="Visual &amp; Video" data-zh="视觉与视频">视觉与视频</h3>
-                    <p>Adobe Illustrator, Photoshop, Canva, Procreate, DaVinci Resolve, Jianying</p>
-                </article>
-                <article>
-                    <h3 data-en="Language" data-zh="语言">语言</h3>
-                    <p>Mandarin, English, TOEFL 96</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="gameplay section-shell" id="gameplay">
-            <div class="split-heading gameplay-heading">
-                <p class="eyebrow" data-en="What I Play" data-zh="我玩什么游戏">我玩什么游戏</p>
+                <span class="gpa">GPA <strong>3.6</strong> / 4</span>
+              </li>
+              <li>
                 <div>
-                    <h2 data-en="I turn long-term play into a vocabulary for design." data-zh="把长期游玩，转化为可以分析与验证的设计语汇。">把长期游玩，转化为可以分析与验证的设计语汇。</h2>
-                    <p class="section-intro" data-en="Hours are only the starting point. I observe how mechanics, spaces, stories and player decisions become a complete experience." data-zh="时长只是起点。我更关心机制、空间、叙事与玩家决策如何共同构成一次完整体验。">时长只是起点。我更关心机制、空间、叙事与玩家决策如何共同构成一次完整体验。</p>
+                  <time>2021.08 — 2025.05</time>
+                  <h3 data-zh="杜克大学" data-en="Duke University">杜克大学</h3>
+                  <p data-zh="数字媒体 / 跨学科研究本科" data-en="BA in Digital Media / Interdisciplinary Studies">数字媒体 / 跨学科研究本科</p>
                 </div>
+                <span class="gpa">GPA <strong>3.5</strong> / 4</span>
+              </li>
+              <li>
+                <div>
+                  <span class="rank" data-zh="2023 秋、2024 春 · 学期 GPA 年级前 30%" data-en="Fall 2023 &amp; Spring 2024 · Top 30% by semester GPA">2023 秋、2024 春 · 学期 GPA 年级前 30%</span>
+                  <h3 data-zh="昆山杜克大学" data-en="Duke Kunshan University">昆山杜克大学</h3>
+                  <p data-zh="数字媒体本科" data-en="Digital Media, Undergraduate">数字媒体本科</p>
+                </div>
+                <span class="gpa">GPA <strong>3.5</strong> / 4</span>
+              </li>
+            </ol>
+            <div class="honors">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span data-zh="入学奖学金" data-en="Entrance scholarship">入学奖学金</span></span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>Dean’s List</span>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div class="core-games" aria-label="Core gameplay experience">
-                <article class="core-game core-game-splatoon">
-                    <div class="core-game-media">
-                        <img src="image/homepage/gameplay-splatoon-power.webp" alt="Splatoon 3 team photo" loading="lazy" decoding="async" width="960" height="540">
-                        <span class="core-index">01 / CORE</span>
-                    </div>
-                    <div class="core-game-copy">
-                        <div class="game-title-row">
-                            <div>
-                                <span class="game-kicker">TPS / LEVEL DESIGN</span>
-                                <h3>Splatoon 3</h3>
-                            </div>
-                            <strong>500+<small data-en="hours" data-zh="小时">小时</small></strong>
-                        </div>
-                        <div class="game-tags" aria-label="Design focus">
-                            <span data-en="Ink mechanics" data-zh="墨水机制">墨水机制</span><span data-en="Map control" data-zh="地图控制">地图控制</span><span>POI</span><span data-en="Combat rhythm" data-zh="战斗节奏">战斗节奏</span>
-                        </div>
-                        <p data-en="Beyond its shooting feel, Splatoon unifies movement, attack and territory control through ink. Over 500 hours, I began reading maps through first-contact timing, sightlines, flank routes and shifting combat hotspots." data-zh="射击手感之外，Splatoon 将移动、攻击和空间占领统一在墨水机制中。500多个小时里，我开始从首次交战时间、视野、侧翼路线与动态交战热点去阅读地图。">射击手感之外，Splatoon 将移动、攻击和空间占领统一在墨水机制中。500多个小时里，我开始从首次交战时间、视野、侧翼路线与动态交战热点去阅读地图。</p>
-                        <details class="design-notes">
-                            <summary data-en="Read design notes" data-zh="展开设计思考">展开设计思考</summary>
-                            <p data-en="Ink is at once the score, a movement route, a resource limit and battlefield information. I review player paths and hotspots at different phases, studying how high ground, narrow entries, cover and lateral routes shape weapon advantages and attack–defence transitions. Strong gameplay emerges from the combined loop of mechanics, maps, feedback and decisions." data-zh="墨水既是团队得分的载体，也是移动路径、资源限制和战场信息的一部分。我会复盘不同阶段的玩家动线和交战热点，观察高台、狭窄入口、掩体与侧翼路线如何改变武器优势和攻防转换。优秀玩法来自机制、地图、反馈与玩家决策共同形成的循环。">墨水既是团队得分的载体，也是移动路径、资源限制和战场信息的一部分。我会复盘不同阶段的玩家动线和交战热点，观察高台、狭窄入口、掩体与侧翼路线如何改变武器优势和攻防转换。优秀玩法来自机制、地图、反馈与玩家决策共同形成的循环。</p>
-                        </details>
-                    </div>
-                </article>
+      <section id="skills">
+        <div class="profile-heading">
+          <h2><span data-zh="技能与工具" data-en="Skills &amp; tools">技能与工具</span><small>SKILLS &amp; TOOLS</small></h2>
+          <div class="languages"><svg class="icon" aria-hidden="true"><use href="#i-languages"/></svg><span data-zh="普通话 · 英语" data-en="Mandarin · English">普通话 · 英语</span><strong>TOEFL 96</strong></div>
+        </div>
+        <div class="skills-grid">
+          <button type="button" data-skill="planner" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg><span data-zh="系统与玩法" data-en="Systems design">系统与玩法</span></span>
+            <span data-zh="把界面和规则连成流程图，边写需求边测试每一步的操作反馈。" data-en="Link screens and rules in a flowchart, then try the interaction while writing the spec.">把界面和规则连成流程图，边写需求边测试每一步的操作反馈。</span>
+            <small data-zh="玩法循环 · 交互流程图 · 需求文档" data-en="Gameplay loops · Flowcharts · Specifications">玩法循环 · 交互流程图 · 需求文档</small>
+            <span class="example"><span data-zh="策划工作台" data-en="System Planner">策划工作台</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button type="button" data-skill="temple" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-zh="关卡与叙事" data-en="Levels &amp; narrative">关卡与叙事</span></span>
+            <span data-zh="在灰盒里试走两条路线，让钟声引导调查，也提醒玩家留意危险。" data-en="Test two routes in a greybox where a bell guides an investigation and signals danger.">在灰盒里试走两条路线，让钟声引导调查，也提醒玩家留意危险。</span>
+            <small data-zh="UE5 · 关卡拆解 · 灰盒 · 任务设计" data-en="UE5 · Level analysis · Greyboxing · Quests">UE5 · 关卡拆解 · 灰盒 · 任务设计</small>
+            <span class="example"><span data-zh="荒寺夜钟" data-en="Night Bell at the Temple">荒寺夜钟</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button type="button" data-skill="philosophy" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span data-zh="引擎与 XR" data-en="Engines &amp; XR">引擎与 XR</span></span>
+            <span data-zh="按下虚拟琴键，让音符、文字和手柄振动同步出现。" data-en="Synchronise sound, text and controller vibration with a virtual piano key.">按下虚拟琴键，让音符、文字和手柄振动同步出现。</span>
+            <small>Unity · UE5 Blueprint · Meta SDK · OpenXR</small>
+            <span class="example">PhilosopherVR<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button type="button" data-skill="fgo" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined"/></svg><span data-zh="编程与数据" data-en="Code &amp; data">编程与数据</span></span>
+            <span data-zh="整理角色数据，调节资源产出和升级消耗，找出养成瓶颈。" data-en="Organise character data and vary resource income and upgrade costs to find bottlenecks.">整理角色数据，调节资源产出和升级消耗，找出养成瓶颈。</span>
+            <small>Python · C# · Tableau · Excel · Stata</small>
+            <span class="example"><span data-zh="FGO · 系统观察室" data-en="FGO · Systems Observatory">FGO · 系统观察室</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button type="button" data-skill="paper-days" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-zh="AI 辅助创作" data-en="AI-assisted design">AI 辅助创作</span></span>
+            <span data-zh="AI 帮我写原型代码。我试玩后取消了手动整理纸片的步骤，撕下一片就能开拼。" data-en="I used AI to help code the prototype. After playtesting, I cut the sorting step so players could start with one scrap.">AI 帮我写原型代码。我试玩后取消了手动整理纸片的步骤，撕下一片就能开拼。</span>
+            <small>Codex · GPT · ComfyUI</small>
+            <span class="example"><span data-zh="纸间小日子" data-en="Paper Days">纸间小日子</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button type="button" data-skill="nihongo" aria-haspopup="dialog">
+            <span class="discipline"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span data-zh="视觉与视频" data-en="Art &amp; video">视觉与视频</span></span>
+            <span data-zh="用像素场景和战斗演示，呈现日语动词变形如何成为回合指令。" data-en="Use pixel art and a gameplay video to show how conjugating verbs becomes a battle command.">用像素场景和战斗演示，呈现日语动词变形如何成为回合指令。</span>
+            <small data-zh="Aseprite · Illustrator · Photoshop · Canva · Procreate · DaVinci Resolve · 剪映" data-en="Aseprite · Illustrator · Photoshop · Canva · Procreate · DaVinci Resolve · Jianying">Aseprite · Illustrator · Photoshop · Canva · Procreate · DaVinci Resolve · 剪映</small>
+            <span class="example">Pixel Nihongo<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </button>
+        </div>
+      </section>
+    </section>
 
-                <article class="core-game core-game-yanyun">
-                    <div class="yanyun-mark" aria-hidden="true"><span>燕</span><span>云</span></div>
-                    <div class="core-game-copy">
-                        <div class="game-title-row">
-                            <div>
-                                <span class="game-kicker">MMO / QUEST DESIGN</span>
-                                <h3 data-en="Where Winds Meet" data-zh="燕云十六声">燕云十六声</h3>
-                            </div>
-                            <strong>600+<small data-en="hours" data-zh="小时">小时</small></strong>
-                        </div>
-                        <div class="game-tags" aria-label="Design focus">
-                            <span data-en="Spatial narrative" data-zh="空间叙事">空间叙事</span><span data-en="Quest flow" data-zh="任务流程">任务流程</span><span data-en="Environmental clues" data-zh="环境线索">环境线索</span><span data-en="Prototype" data-zh="原型实践">原型实践</span>
-                        </div>
-                        <p data-en="Open-world quests matter when stories connect to the space being explored. Architecture, character actions, object placement and environmental change let players discover events through observation, movement, combat and abilities." data-zh="开放世界任务的价值，在于让故事与玩家正在探索的空间发生联系。建筑结构、人物行动、物件摆放和环境变化，让玩家通过观察、移动、战斗与奇术亲自发现事件。">开放世界任务的价值，在于让故事与玩家正在探索的空间发生联系。建筑结构、人物行动、物件摆放和环境变化，让玩家通过观察、移动、战斗与奇术亲自发现事件。</p>
-                        <details class="design-notes">
-                            <summary data-en="Read design notes" data-zh="展开设计思考">展开设计思考</summary>
-                            <p data-en="Long-term play also exposed the tension between freedom and narrative rhythm: too much guidance weakens discovery, while too little may hide crucial information. I translated this observation into a solo quest-level exercise, starting from objectives, a map sketch, player routes and event triggers, and accounting for different approaches, early item collection and interrupted progress." data-zh="长期游玩也让我注意到自由度与叙事节奏的矛盾：引导过强会削弱探索感，引导不足又可能让玩家错过关键信息。我尝试单人制作仿燕云任务关卡，从任务目标、地图草图、玩家路径与事件触发条件入手，并考虑玩家从不同方向进入、提前取得道具或中途离开的情况。">长期游玩也让我注意到自由度与叙事节奏的矛盾：引导过强会削弱探索感，引导不足又可能让玩家错过关键信息。我尝试单人制作仿燕云任务关卡，从任务目标、地图草图、玩家路径与事件触发条件入手，并考虑玩家从不同方向进入、提前取得道具或中途离开的情况。</p>
-                        </details>
-                    </div>
-                </article>
-            </div>
-
-            <section class="game-explorer" aria-labelledby="game-explorer-title">
-                <div class="explorer-heading">
-                    <div>
-                        <span class="game-kicker" data-en="PLAY MAP" data-zh="游戏地图">游戏地图</span>
-                        <h3 id="game-explorer-title" data-en="Explore my play history" data-zh="探索我的游戏经历">探索我的游戏经历</h3>
-                    </div>
-                    <p data-en="Filter by genre, then select a title to read the experience behind it." data-zh="按类型筛选，再选择游戏查看对应的经历与设计观察。">按类型筛选，再选择游戏查看对应的经历与设计观察。</p>
-                </div>
-                <div class="game-filter" id="game-filter" aria-label="Filter games"></div>
-                <div class="explorer-layout">
-                    <div class="word-cloud" id="game-cloud" aria-label="Interactive game cloud"></div>
-                    <article class="game-detail" id="game-detail" aria-live="polite">
-                        <span class="detail-category" id="detail-category">TPS / FPS</span>
-                        <h3 id="detail-title">Splatoon 3</h3>
-                        <p class="detail-metric" id="detail-metric">500+ 小时 · 最高段位 B+ · 鲑鱼跑 传说100</p>
-                        <p id="detail-summary">深入体验墨水机制、地图控制、PVP 涂地循环与 PVE 鲑鱼跑，并从关卡设计角度分析地图 POI、玩家路径、交战热点和攻防转换节奏。</p>
-                        <div class="detail-tags" id="detail-tags"></div>
-                        <span class="detail-hint" data-en="Select another title from the cloud" data-zh="从词云选择其他游戏">从词云选择其他游戏</span>
-                    </article>
-                </div>
-            </section>
-
-            <section class="play-culture" aria-labelledby="play-culture-title">
-                <div class="play-culture-copy">
-                    <span class="game-kicker">ACG / OFFLINE</span>
-                    <h3 id="play-culture-title" data-en="From virtual worlds to offline expression" data-zh="从虚拟世界，到线下表达">从虚拟世界，到线下表达</h3>
-                    <p data-en="Fate, GRIS and other ACG works shape how I understand characters, visual narrative and emotional experience. This interest also extends to convention display and the organisation of fan-made content." data-zh="Fate、GRIS 与其他 ACG 作品影响着我对角色、视觉叙事和情感体验的理解。这份兴趣也延伸到漫展布展与同人内容的组织和呈现。">Fate、GRIS 与其他 ACG 作品影响着我对角色、视觉叙事和情感体验的理解。这份兴趣也延伸到漫展布展与同人内容的组织和呈现。</p>
-                </div>
+    <section class="wrap section" id="gameplay">
+      <h2><span data-zh="游玩笔记" data-en="Play notes">游玩笔记</span><small>PLAY NOTES</small></h2>
+      <div id="play-notes"></div>
+      <section class="play-culture" aria-labelledby="play-culture-title">
+        <div class="culture-copy">
+          <h3 id="play-culture-title" data-zh="屏幕之外" data-en="Beyond the screen">屏幕之外</h3>
+          <p data-zh="我喜欢《心灵奇旅》里的日常细节，也喜欢《驯龙高手》里和伙伴一起飞行的畅快。对 Fate 系列的喜爱还把我带到了漫展现场，参与布展和同人作品的整理。" data-en="I love the small, everyday details in Soul and the exhilaration of flying with a friend in How to Train Your Dragon. Following the Fate series also led me to help arrange fan works and displays at conventions.">我喜欢《心灵奇旅》里的日常细节，也喜欢《驯龙高手》里和伙伴一起飞行的畅快。对 Fate 系列的喜爱还把我带到了漫展现场，参与布展和同人作品的整理。</p>
+        </div>
                 <figure class="culture-image culture-gris">
                     <img src="image/homepage/gameplay-gris-meet.webp" alt="GRIS game scene" loading="lazy" decoding="async" width="960" height="540">
                     <figcaption>GRIS · <span data-en="Visual narrative" data-zh="视觉叙事">视觉叙事</span></figcaption>
@@ -359,59 +269,42 @@
                 <figure class="culture-image culture-fgo">
                     <img src="image/homepage/gameplay-fgo-saber.webp" alt="Fate character Saber in Bath" loading="lazy" decoding="async" width="960" height="679">
                     <figcaption>Fate / ACG · <span data-en="Long-term affinity" data-zh="长期情感连接">长期情感连接</span></figcaption>
-                <a href="cases/fgo.html" class="fgo-culture-link" data-zh="探索 FGO 系统分析 ↗" data-en="Explore the FGO systems study ↗">探索 FGO 系统分析 ↗</a></figure>
+                <a href="cases/fgo.html" class="fgo-culture-link" data-zh="FGO 系统分析 ↗" data-en="Explore the FGO systems study ↗">探索 FGO 系统分析 ↗</a></figure>
                 <figure class="culture-image culture-event">
                     <img src="image/homepage/gameplay-acg-exhibition.webp" alt="Previous convention exhibition setup" loading="lazy" decoding="async" width="960" height="540">
                     <figcaption data-en="Convention display · Offline practice" data-zh="漫展布展 · 线下实践">漫展布展 · 线下实践</figcaption>
                 </figure>
-            </section>
-        </section>
 
-        <section class="links section-shell">
-            <div class="split-heading">
-                <p class="eyebrow" data-en="Portfolio Links" data-zh="作品入口">作品入口</p>
-                <h2 data-en="More process records, demos, and breakdown documents." data-zh="更多过程记录、Demo 与拆解文档。">更多过程记录、Demo 与拆解文档。</h2>
-            </div>
-            <div class="link-list">
-                <a href="https://github.com/GRUUIS" target="_blank" rel="noreferrer">GitHub / Vibe Coding + VR开发记录</a>
-                <a href="https://pan.baidu.com/s/1uBykinfYcQonGAAG4QUVLw?pwd=d2jq" target="_blank" rel="noreferrer">总作品集：demo视频、过程记录文档、游戏拆解</a>
-                <a href="https://pan.baidu.com/s/178dRfyfwGRwc8-HICsnGJA?pwd=hfhs" target="_blank" rel="noreferrer">游戏拆解：TPS / Splatoon 3</a>
-                <a href="https://pan.baidu.com/s/15ho91VyAg4CP5W9r96s5FQ?pwd=nvf4" target="_blank" rel="noreferrer">游戏拆解：MMORPG / 燕云十六声</a>
-                <a href="https://github.com/GRUUIS/Perception-s-Vis" target="_blank" rel="noreferrer">声音和画面的数据可视化</a>
-            </div>
-        </section>
+      </section>
+      <details class="extras">
+        <summary><span data-zh="更多资料与视频" data-en="More files &amp; video">更多资料与视频</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="extra-content">
+          <div>
+            <a href="https://pan.baidu.com/s/1uBykinfYcQonGAAG4QUVLw?pwd=d2jq" target="_blank" rel="noreferrer"><span data-zh="作品集、过程文档与录屏" data-en="Portfolio, process notes &amp; recordings">作品集、过程文档与录屏</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="https://github.com/GRUUIS/Perception-s-Vis" target="_blank" rel="noreferrer"><span data-zh="声音和画面的数据可视化" data-en="Visualising sound and images">声音和画面的数据可视化</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="html/project_page.html"><span data-zh="旧版作品页" data-en="Archive">旧版作品页</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <video id="farewell" controls preload="none" playsinline poster="image/homepage/gameplay-splatoon-power.webp" src="video/vemmo.mp4"></video>
+        </div>
+      </details>
+    </section>
 
-        <section class="contact section-shell" id="contact">
-            <div>
-                <p class="eyebrow" data-en="Contact" data-zh="联系">联系</p>
-                <h2 data-en="Seeking game systems and gameplay design opportunities. Available from December 2026." data-zh="寻找游戏系统与玩法策划机会。最早可于 2026 年 12 月入职。">寻找游戏系统与玩法策划机会。最早可于 2026 年 12 月入职。</h2>
-            </div>
-            <div class="contact-links">
-                <a href="mailto:yufanz1114@outlook.com">yufanz1114@outlook.com</a>
-                <a href="https://github.com/GRUUIS" target="_blank" rel="noreferrer">github.com/GRUUIS</a>
-                <a href="https://space.bilibili.com/48692225" target="_blank" rel="noreferrer">Bilibili</a>
-                <a href="html/project_page.html" data-en="Archive project page" data-zh="旧版项目页">旧版作品页</a>
-            </div>
-        </section>
-
-        <section class="farewell section-shell" id="farewell">
-            <div class="farewell-heading">
-                <p class="eyebrow" data-en="Thank you for watching" data-zh="谢谢观看">谢谢观看</p>
-                <h2 data-en="Thank you for watching, goodbye." data-zh="谢谢观看，再见">谢谢观看，再见</h2>
-            </div>
-            <div class="farewell-video-frame">
-                <video controls preload="none" playsinline poster="image/homepage/gameplay-splatoon-power.webp">
-                    <source src="video/vemmo.mp4" type="video/mp4">
-                    <span data-en="Your browser does not support HTML video." data-zh="你的浏览器暂不支持视频播放。">你的浏览器暂不支持视频播放。</span>
-                </source></video>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <p>FAN YU. Game, XR, and interactive media portfolio.</p>
-    </footer>
-
-    <script src="js/homepage.js" defer></script>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2><span data-zh="联系我" data-en="Get in touch">联系我</span><small>CONTACT</small></h2>
+        <p><span data-zh="正在寻找游戏系统与玩法策划机会。2026 年 12 月起可到岗，每周 5 天，可实习 3 个月以上。" data-en="Looking for game systems and gameplay design roles. Available from December 2026 for 3+ months, five days a week.">正在寻找游戏系统与玩法策划机会。2026 年 12 月起可到岗，每周 5 天，可实习 3 个月以上。</span></p>
+        <div class="mail">
+          <a href="mailto:yufanz1114@outlook.com">yufanz1114@outlook.com</a>
+          <button class="social" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Fan Yu</span>
+    <a href="https://github.com/GRUUIS" target="_blank" rel="noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <a href="https://space.bilibili.com/48692225" target="_blank" rel="noreferrer">Bilibili <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <a href="#top"><span data-zh="回到顶部" data-en="Back to top">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Portfolio handheld · Three.js asset source</title>
+<!-- Optional local editor. From the repository root, run
+  npm install --prefix tools --no-save --no-package-lock three@0.178.0
+  python -m http.server 8000
+  Then open http://localhost:8000/tools/handheld.html and click a model to save
+  the corresponding WebP for image/homepage/. No Three.js runtime on the homepage. -->
+<style>
+  body { background:#121225; color:white; font:16px system-ui; max-width:820px; margin:3rem auto }
+  a { display:inline-block; color:#b699ff; text-align:center; margin-right:1rem }
+  img { display:block; width:140px; max-width:100% }
+  a:first-of-type img { width:800px }
+  pre { white-space:pre-wrap }
+</style>
+<h1>Portfolio handheld</h1>
+<p>Select a render to save the WebP.</p>
+<script type="importmap">
+  {"imports":{"three":"./node_modules/three/build/three.module.js"}}
+</script>
+<script type="module">
+import * as T from "three";
+import { RoomEnvironment } from "./node_modules/three/examples/jsm/environments/RoomEnvironment.js";
+const scene = new T.Scene(), camera = new T.OrthographicCamera(-340, 340, 220, -220, 1, 4000);
+camera.position.z = 1000;
+const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(2040, 1320, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.035).texture;
+scene.environmentIntensity = 0.51;
+const root = new T.Group();
+scene.add(root);
+root.rotation.set(-0.36, -0.35, 0.18, "ZYX");
+function lamp(color, n, x, y, z, shadow = false) {
+  const light = new T.DirectionalLight(color, n);
+  light.position.set(x, y, z);
+  scene.add(light);
+  if (shadow) {
+    light.castShadow = true;
+    Object.assign(light.shadow.camera, { top: 360, left: -360, right: 360, bottom: -360, far: 3000 });
+    light.shadow.mapSize.set(2048, 2048);
+    light.shadow.bias = -6e-5;
+    light.shadow.normalBias = 0.45;
+    light.shadow.radius = 4;
+  }
+}
+lamp(0xfff1ff, 1.1, -500, 600, 850, true);
+lamp(0x7affff, 2, 500, 350, -350);
+lamp(0xe484ff, 2.7, -500, -350, -360);
+const mat = (color, metalness = 0.21, roughness = 0.29) => new T.MeshStandardMaterial({ color, roughness, metalness });
+const shell = mat(0x8365ed, 0.27, 0.28),
+      back = mat(0x6254c9), line = mat(0x251656),
+      rim = mat(0xc2aaff, 0.58, 0.18), dark = mat(0x110e25, 0.5, 0.35),
+      pad = mat(0x312d50, 0.36, 0.34), cyan = mat(0x41e8d8, 0.18, 0.19),
+      pink = mat(0xff6896, 0.17, 0.19), gold = mat(0xffc444, 0.13, 0.22);
+function obj(g, m, x, y, z) {
+  const mesh = new T.Mesh(g, m);
+  mesh.position.set(x, y, z);
+  root.add(mesh);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+function solid(s, m, x, y, z, d, bevel) {
+  return obj(new T.ExtrudeGeometry(s, { depth: d - 2 * bevel, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 10, steps: 1, curveSegments: 20 }), m, x, y, z + bevel);
+}
+function rect(x, y, z, w, h, d, r, bevel, m) {
+  const s = new T.Shape(), a2 = w / 2 - bevel, c = h / 2 - bevel, k = r - bevel;
+  s.moveTo(-a2 + k, -c);
+  s.lineTo(a2 - k, -c);
+  s.absarc(a2 - k, -c + k, k, -Math.PI / 2, 0);
+  s.absarc(a2 - k, c - k, k, 0, Math.PI / 2);
+  s.absarc(-a2 + k, c - k, k, Math.PI / 2, Math.PI);
+  s.absarc(-a2 + k, -c + k, k, Math.PI, Math.PI * 1.5);
+  return solid(s, m, x, y, z, d, bevel);
+}
+function disc(x, y, z, r, d, m, bevel = 1) {
+  return rect(x, y, z, r * 2, r * 2, d, r - 0.01, bevel, m);
+}
+function print(t, x, y, z, h, c = "white", bold = "bold") {
+  const cvs = document.createElement("canvas");
+  cvs.width = 512;
+  cvs.height = 128;
+  const ctx = cvs.getContext("2d");
+  ctx.fillStyle = c;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = bold + " 78px Arial";
+  ctx.fillText(t, 256, 68, 510);
+  const map = new T.CanvasTexture(cvs);
+  map.colorSpace = T.SRGBColorSpace;
+  const p = obj(new T.PlaneGeometry(4 * h, h), new T.MeshBasicMaterial({ transparent: true, map, depthWrite: false }), x, y, z);
+  p.castShadow = false;
+  return p;
+}
+
+// Body, shoulders, inset screen and indicator lights.
+rect(0, 0, -35, 594, 290, 32, 76, 14, back);
+rect(0, 0, -12, 596, 292, 13, 77, 5, line);
+rect(0, 0, -8, 600, 296, 32, 77, 12, shell);
+for (let i of [-1, 1]) {
+  rect(i * 199, 139, -18, 108, 34, 24, 14, 6, pad);
+  rect(i * 199, 141, -12, 101, 30, 19, 13, 6, dark);
+  rect(i * 199, 150, -7, 65, 3, 4, 1.4, 1, back);
+}
+rect(0, 1, 22, 355, 253, 5, 22, 2, rim);
+rect(0, 1, 24, 351, 249, 6, 21, 2.8, dark);
+rect(0, 5, 29, 319, 209, 2, 11, 0.9, mat(0x080515));
+print("F A N    Y U", 0, -112, 31, 15, "#ac9dec");
+for (let i = 0; i < 4; i++) disc(136 + i * 7, -111, 30, 1.2, 1, i === 0 ? cyan : pad, 0.3);
+for (let i of [-1, 1]) {
+  for (let a2 = 0; a2 < 5; a2++) {
+    rect(i * 229 + (a2 - 2) * 11, -92, 24, 5, 20 - Math.abs(a2 - 2) * 4, 1, 2.5, 0.45, line).rotation.z = -0.33;
+  }
+  for (let j = 0; j < 2; j++) {
+    disc(i * 201, 108, 24, 4.5, 1, back, 0.4);
+    disc(i * 201, 108, 25, 3.5, 1.5, rim, 0.5);
+  }
+}
+
+// Directional pad, face buttons and recessed switches.
+disc(-234, 19, 24, 52, 2, back, 0.8);
+disc(-234, 19, 26, 49, 2, mat(0x7462d7), 0.9);
+const plus = (m, x, y, z, d, bevel) => {
+  const s = new T.Shape();
+  const p = [[-12, -41], [12, -41], [12, -12], [41, -12], [41, 12], [12, 12], [12, 41], [-12, 41], [-12, 12], [-41, 12], [-41, -12], [-12, -12]];
+  p.forEach(([x2, y2], i) => s[i ? "lineTo" : "moveTo"](x2, y2));
+  s.closePath();
+  return solid(s, m, x, y, z, d, bevel);
+};
+plus(dark, -234, 19, 26, 12, 4);
+plus(pad, -234, 19, 33, 10, 4);
+disc(-234, 19, 43, 9, 1, dark, 0.4);
+for (let i = 0; i < 4; i++) {
+  let a2 = i * Math.PI * 0.5;
+  print("▲", -234 - 30 * Math.sin(a2), 19 + 30 * Math.cos(a2), 43.3, 18, "#a799d9").rotation.z = a2;
+}
+for (const [x, y, m, t] of [[211, 1, cyan, "B"], [258, 35, pink, "A"]]) {
+  disc(x, y, 24, 26, 3, back, 1);
+  disc(x, y, 26, 24, 3, dark, 1);
+  disc(x, y, 27, 21, 17, m, 5);
+  print(t, x, y, 44.3, 28, "#372358");
+}
+for (const [x, t] of [[-254, "−"], [-215, "+"]]) {
+  disc(x, -49, 24, 12, 2, back, 0.8);
+  disc(x, -49, 25, 10, 7, pad, 3);
+  print(t, x, -49, 32.3, 18);
+}
+for (let i of [-1, 1]) {
+  rect(228 + i * 20, -43, 24, 31, 14, 3, 7, 1.3, back).rotation.z = 0.15;
+  rect(228 + i * 20, -42, 26, 27, 10, 7, 5, 2.8, pad).rotation.z = 0.15;
+}
+for (let i = 0; i < 3; i++) disc(-250 + i * 10, 98, 24, 3.2, 2, i === 0 ? new T.MeshBasicMaterial({ color: 0x69fff4 }) : back, 0.8);
+print("✦", 246, 96, 25, 29);
+const key = new T.PointLight(0xffdbf5, 240000);
+key.position.set(-195, 245, 200);
+scene.add(key);
+const edge = new T.PointLight(0x71edff, 190000);
+edge.position.set(290, -200, 235);
+scene.add(edge);
+renderer.render(scene, camera);
+
+// Projection of the screen centre, CSS matrix and control centres (percent).
+function project(x, y, z = 31) {
+  const p = root.localToWorld(new T.Vector3(x, y, z));
+  return [(340 + p.x) / 6.8, (220 - p.y) / 4.4];
+}
+const origin = project(0, 5), a = project(1, 5), b = project(0, 4);
+const anchors = { origin, mat: [(a[0] - origin[0]) * 6.8, (a[1] - origin[1]) * 4.4, (b[0] - origin[0]) * 6.8, (b[1] - origin[1]) * 4.4], left: project(-258, 19, 42), right: project(-211, 19, 42), A: project(258, 35, 44), B: project(211, 1, 44) };
+function save(name) {
+  const a2 = document.createElement("a");
+  const image = new Image();
+  a2.download = name + ".webp";
+  image.src = a2.href = renderer.domElement.toDataURL("image/webp", 0.95);
+  a2.append(image, a2.download);
+  document.body.append(a2);
+}
+save("handheld");
+
+// Three independent foreground objects for pointer parallax.
+renderer.setSize(320, 320, false);
+Object.assign(camera, { left: -75, top: 75, bottom: -75, right: 75 });
+camera.updateProjectionMatrix();
+root.clear();
+root.rotation.set(-0.32, 0.45, -0.24, "ZYX");
+const star = new T.Shape();
+for (let i = 0; i < 10; i++) {
+  const a2 = i * Math.PI * 0.2, r = i % 2 ? 24 : 52;
+  star[i ? "lineTo" : "moveTo"](r * Math.sin(a2), r * Math.cos(a2));
+}
+star.closePath();
+solid(star, gold, 0, 0, -16, 32, 11);
+renderer.render(scene, camera);
+save("star");
+root.clear();
+root.rotation.set(0.33, -0.41, 0.3, "ZYX");
+const heart = new T.Shape();
+heart.moveTo(0, -44);
+heart.bezierCurveTo(-8, -37, -46, -12, -46, 16);
+heart.bezierCurveTo(-46, 42, -14, 49, 0, 23);
+heart.bezierCurveTo(14, 49, 46, 42, 46, 16);
+heart.bezierCurveTo(46, -12, 8, -37, 0, -44);
+solid(heart, pink, 0, 0, -17, 35, 13);
+renderer.render(scene, camera);
+save("heart");
+root.clear();
+root.rotation.set(-0.37, 0.6, 0.61, "ZYX");
+plus(cyan, 0, 0, -16, 32, 9);
+renderer.render(scene, camera);
+save("cross");
+
+// Metaverse + AI team trophy for the awards section.
+root.clear();
+renderer.setSize(640, 640, false);
+root.rotation.set(0.19, -0.28, -0.14, "ZYX");
+scene.environmentIntensity = 1.2;
+const brass = mat(0xffae26, 0.66, 0.25);
+const polished = mat(0xffdf73, 0.65, 0.19);
+const violet = mat(0x473080, 0.4, 0.28);
+function turn(profile, material) {
+  const outline = profile.map(([radius, y]) => new T.Vector2(radius, y));
+  return obj(new T.LatheGeometry(outline, 96), material, 0, 0, 0);
+}
+function band(radius, y, tube, material) {
+  obj(new T.TorusGeometry(radius, tube, 20, 96), material, 0, y, 0).rotation.x = Math.PI/2;
+}
+turn([[0,-49],[22,-49],[25,-47],[25,-45],[23,-43],[13,-40],[8,-36],[6,-30],
+  [6,-24],[8,-20],[13,-17],[19,-13],[25,-7],[30,1],[34,11],[36,22],[37,36],[37,46],
+  [36,48],[33,48],[32,46],[32,35],[31,21],[29,12],[26,4],[22,-2],[16,-7],[8,-10],[0,-10]], brass);
+band(35, 47, 3.5, polished);
+band(36.7, 39, 1.35, polished);
+band(8, -24, 2.1, polished);
+band(12, -17, 1.5, polished);
+band(24, -46, 1.8, polished);
+for (const side of [-1, 1]) {
+  const points = [[34,32],[48,33],[56,32],[59,26],[56,15],[47,6],[34,1],[21,-8]]
+    .map(([x,y]) => new T.Vector3(side*x, y, 0));
+  obj(new T.TubeGeometry(new T.CatmullRomCurve3(points), 72, 3.8, 20), polished, 0, 0, 0);
+}
+rect(0,-56,-21,58,17,42,5,2,violet);
+rect(0,-64,-23,62,4,46,3,1.5,rim);
+rect(0,-56,20,35,11,2,2,0.7,polished);
+print("1 S T",0,-56,22.5,12,"#45205f");
+disc(0,18,30,21,7,brass,2.5);
+disc(0,18,35,19,4,polished,1);
+disc(0,18,38,17,2,violet,0.8);
+const emblem = solid(star, gold, 0, 18, 40, 20, 8);
+emblem.scale.setScalar(0.25);
+renderer.render(scene, camera);
+save("trophy");
+
+const info = document.createElement("pre");
+info.textContent = JSON.stringify(anchors, null, 2);
+document.body.append(info);
+</script>
+</html>

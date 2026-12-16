@@ -1,0 +1,117 @@
+/* Education, honours and project examples */
+#education, #skills { margin-top:clamp(58px,6vw,88px) }
+.profile-heading, .profile-jumps, .profile-jumps a, .languages, .honors, .honors > span,
+.degrees li, .discipline, .example { display:flex; align-items:center }
+.profile-heading, .degrees li, .example { justify-content:space-between }
+.profile-heading { gap:18px; flex-wrap:wrap }
+.profile-jumps { gap:24px }
+.profile-jumps a { font-size:15px; color:var(--accent); gap:8px }
+.profile-jumps a:hover { color:var(--mint) }
+.profile-jumps .icon { width:17px }
+.academic, .skills-grid { display:grid; margin-top:34px }
+.academic { grid-template-columns:45% 1fr; gap:6%; align-items:stretch }
+.champion {
+  position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:center;
+  overflow:hidden; padding:clamp(24px,2.8vw,42px); border:1px solid #ae95ff5c; border-radius:24px;
+  background:radial-gradient(ellipse at 82% 17%,#9068de 0%,transparent 43%),linear-gradient(150deg,#382666,#1d1834 80%);
+}
+.champion::before, .champion::after { content:""; position:absolute; z-index:-2 }
+.champion::before {
+  width:72%; aspect-ratio:1; right:-14%; top:-21%; border-radius:50%;
+  border:1px solid #e0bfff30; box-shadow:0 0 0 25px #c5adff0b,0 0 0 52px #c5adff0a,0 0 0 88px #c5adff08;
+}
+.champion::after {
+  width:5px; height:5px; border-radius:50%; left:56%; top:16%; background:#fff1c6;
+  box-shadow:-18px 47px 0 -1px white,28px -27px 0 -1px #fdeccc,90px 95px 0 -1px #ffe0ab,11px 81px 0 -2px white,175px 90px 0 #ffd581;
+}
+.award-heading { display:flex; align-items:center; justify-content:space-between; margin:-24px -14px 0 0 }
+.champion img {
+  width:min(45%,200px); aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 15px 15px #1d0e543b);
+  transition:transform .45s cubic-bezier(.23,1,.32,1);
+}
+.champion:hover, .champion:focus-visible { border-color:#ffde94 }
+.champion:is(:hover,:focus-visible) img { transform:translateY(-4px) rotate(6deg) scale(1.06) }
+.champion time { letter-spacing:.14em; font-size:15px; font-weight:600; color:#ffde94 }
+.champion h3 { color:#ffe3a4; font-size:clamp(30px,3.3vw,48px); line-height:1.13; margin:6px 0 12px; letter-spacing:.025em }
+:lang(en) .champion h3 { font-size:clamp(28px,3vw,43px); max-width:7em }
+.contest { font-size:clamp(19px,1.75vw,26px); font-weight:650; line-height:1.35 }
+.champion p { margin-top:6px; color:#ded7f1; font-size:15px }
+.winner { margin-top:20px; border-top:1px solid #ffffff24; padding-top:15px; font-size:17px }
+.winner small { display:block; margin-bottom:2px; font-size:13px; color:#d0bfdc }
+.champion .text-link { margin-top:6px; color:#ffde94; font-size:15px }
+.credentials { align-self:center }
+.degrees { margin:0; padding:0 0 0 6px; list-style:none }
+.degrees li { position:relative; gap:12px; padding-left:26px; line-height:1.5 }
+.degrees li + li { padding-top:21px }
+.degrees li::before, .degrees li:not(:last-child)::after {
+  content:""; position:absolute; background:var(--accent); left:-5px; align-self:flex-start; margin-top:6px;
+  width:10px; height:10px; transform:rotate(45deg); border-radius:2px; box-shadow:0 0 0 5px #b699ff16;
+}
+.degrees li:not(:last-child)::after { transform:none; background:#b699ff52; left:0; width:1px; height:100%; box-shadow:none }
+.degrees li:first-child::after { height:calc(100% + 21px) }
+.degrees time, .rank { color:var(--accent); font-size:14px; letter-spacing:.05em }
+.degrees h3 { font-size:20px; margin:3px 0; line-height:1.35 }
+.degrees p, .gpa, .languages { color:var(--muted); font-size:15px }
+
+.gpa { flex:none; font-size:13px; white-space:nowrap }
+.gpa strong { margin-left:3px; color:var(--mint); font-size:27px; font-weight:600 }
+.honors { gap:26px; border-top:1px solid var(--line); padding-top:17px; margin-top:20px; font-size:16px }
+.honors > span { gap:8px }
+.honors .icon { color:#ffd487 }
+.languages { gap:10px }
+.languages strong { color:var(--mint); font-weight:550; border-left:1px solid var(--line); padding-left:12px }
+.skills-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+[data-skill] {
+  --tint:var(--accent);
+  display:flex; flex-direction:column; text-align:left; gap:10px; padding:clamp(19px,1.8vw,28px);
+  border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,color-mix(in srgb,var(--tint) 7%,#17172a),#151525 80%);
+  font-size:15px; line-height:1.65; color:#dfdeec;
+}
+[data-skill="temple"] { --tint:var(--mint) }
+[data-skill="philosophy"] { --tint:#8bc9ff }
+[data-skill="fgo"] { --tint:#ffc67b }
+[data-skill="paper-days"] { --tint:#e9a2ff }
+[data-skill="nihongo"] { --tint:#ff9ead }
+[data-skill]:is(:hover,:focus-visible) { transform:translateY(-4px); border-color:var(--tint) }
+[data-skill] > span:nth-child(2) { text-wrap:pretty }
+.discipline { gap:13px; font-size:21px; font-weight:650; margin-bottom:6px; color:var(--ink) }
+.discipline .icon { color:var(--tint); padding:9px; width:44px; height:44px; border-radius:13px; background:color-mix(in srgb,var(--tint) 14%,transparent) }
+[data-skill] small { color:var(--muted); font-size:14px; margin-bottom:10px; line-height:1.5 }
+.example { width:100%; color:var(--tint); border-top:1px solid var(--line); padding-top:14px; margin-top:auto; font-weight:550 }
+
+@media(max-width:1090px) {
+  .academic { gap:4% }
+  .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:850px) {
+  .academic { grid-template-columns:1fr; gap:32px }
+  .champion img { width:min(45%,176px) }
+  .champion h3 { font-size:38px }
+  .academic, .skills-grid { margin-top:24px }
+}
+@media(max-width:660px) {
+  .skills-grid { grid-template-columns:1fr; gap:14px }
+  .discipline { font-size:19px }
+  .profile-heading { flex-direction:column; align-items:start }
+  .profile-jumps, .honors { gap:20px }
+  .profile-jumps a { gap:5px; font-size:14px }
+  .champion { padding:24px 20px }
+  .award-heading { margin-top:-17px }
+  .champion h3, :lang(en) .champion h3 { font-size:clamp(25px,7.8vw,36px) }
+  .champion p, .degrees p { font-size:14px }
+  .winner { margin-top:16px; padding-top:14px; font-size:16px }
+  .degrees li { padding-left:19px; align-items:flex-start; gap:4px }
+  .degrees h3 { font-size:18px }
+  .degrees li:last-child :is(h3,p) { padding-right:82px }
+  .degrees li:last-child .gpa { position:absolute; right:0; bottom:18px }
+  .rank { display:block; text-wrap:balance }
+  .degrees time, .rank { font-size:13px }
+  .gpa { margin-top:18px; font-size:12px }
+  .gpa strong { font-size:21px }
+  #education h2 small { font-size:10px; letter-spacing:.11em }
+}
+@media(max-width:380px) {
+  #education h2 small { display:none }
+  .champion .contest { font-size:17px }
+  .honors { font-size:14px }
+}

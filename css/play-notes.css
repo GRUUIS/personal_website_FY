@@ -1,0 +1,120 @@
+#play-notes .note-genres {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px clamp(14px, 2vw, 32px);
+    margin-bottom:22px;
+}
+#play-notes .note-genres button {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-height:42px;
+    border-bottom:2px solid transparent;
+    font-size:15px;
+    font-weight:500;
+    color:var(--muted);
+}
+#play-notes .note-genres button:not([data-genre="all"])::before {
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--note-color);
+}
+#play-notes .note-genres span { font-size:13px; color:var(--accent) }
+#play-notes .note-genres button[aria-pressed="true"] { color:var(--note-color); border-color:currentColor }
+#play-notes .note-layout {
+    display:grid;
+    grid-template-columns:minmax(0, 1.45fr) minmax(360px, 1fr);
+    background:linear-gradient(135deg, #151527, #111121);
+    border:1px solid var(--line);
+    border-radius:22px;
+    overflow:hidden;
+}
+#play-notes .note-cloud {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    align-content:center;
+    align-content:safe center;
+    flex-wrap:wrap;
+    gap:4px 8px;
+    max-height:520px;
+    align-self:center;
+    padding:clamp(18px, 2.25vw, 36px);
+    overflow:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#6b6689 transparent;
+}
+#play-notes .note-cloud button {
+    border-radius:8px;
+    min-height:35px;
+    padding:3px 7px;
+    line-height:1.2;
+    font-size:calc(7px + var(--weight) * clamp(2.4px, .2vw, 3.1px));
+    font-weight:calc(300 + var(--weight) * 55);
+    overflow-wrap:anywhere;
+    color:var(--note-color);
+}
+#play-notes .note-cloud button[aria-checked="true"] { background:var(--note-color); color:var(--bg) }
+#play-notes .note-panel {
+    background:var(--panel);
+    border-left:1px solid var(--line);
+    padding:clamp(22px, 2.4vw, 38px);
+}
+#play-notes .note-bar { display:flex; align-items:center; gap:8px }
+#play-notes .note-category {
+    margin-right:auto;
+    color:var(--note-color);
+    font-size:14px;
+    font-weight:600;
+    line-height:1.4;
+}
+#play-notes .note-position {
+    font-size:14px;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+    color:var(--muted);
+    padding-right:4px;
+}
+#play-notes .note-bar button {
+    border-radius:50%;
+    border:1px solid #ffffff30;
+    height:38px;
+    width:38px;
+    flex:none;
+    display:grid;
+    place-items:center;
+}
+#play-notes h3 {
+    font-size:clamp(25px, 2.2vw, 34px);
+    font-weight:700;
+    line-height:1.2;
+    margin:21px 0 9px;
+    text-wrap:balance;
+}
+#play-notes .note-metric { font-size:14px; color:var(--muted) }
+#play-notes .note-summary { margin:20px 0 14px; line-height:1.85 }
+#play-notes .note-tags { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--note-color) }
+#play-notes details { border-top:1px solid var(--line); margin-top:20px }
+#play-notes summary { padding:14px 0 0; gap:10px; font-size:15px }
+#play-notes details p { font-size:15px; margin-top:12px; color:var(--muted) }
+#play-notes .note-copy a { display:inline-flex; align-items:center; gap:6px; margin-top:20px; color:var(--mint); font-weight:550 }
+@media (hover:hover) {
+    #play-notes .note-genres button:hover { color:var(--note-color) }
+    #play-notes .note-bar button:hover,
+    #play-notes .note-cloud button[aria-checked="false"]:hover { background:#ffffff17; color:var(--ink) }
+    #play-notes .note-copy a:hover, #play-notes summary:hover { color:var(--accent) }
+}
+@media (max-width:850px) {
+    #play-notes .note-layout { grid-template-columns:minmax(0, 1fr); border-radius:16px }
+    #play-notes .note-cloud { max-height:205px; gap:2px 6px; padding:12px }
+    #play-notes .note-cloud button { min-height:42px; padding:3px 6px }
+    #play-notes .note-panel { border-left:0; border-top:1px solid var(--line); padding:20px }
+    #play-notes .note-bar button { width:42px; height:42px }
+    #play-notes .note-genres { gap:0 17px; margin-bottom:15px }
+    #play-notes .note-genres button { font-size:14px; gap:5px }
+    #play-notes h3 { margin-top:15px }
+    #play-notes .note-summary { font-size:15px; margin-top:14px }
+}
