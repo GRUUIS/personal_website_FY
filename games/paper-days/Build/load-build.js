@@ -14,12 +14,18 @@ function progress(count) {
 // https://github.com/ustclug-dev/brotli-dec-wasm 2.3.2 (MIT).
 // Decode chunks to avoid holding two full downloads and their decoded copies in JS memory.
 let decoder;
-async function unpack(response, type) {
-    decoder ??= import("./brotli/brotli_dec_wasm.js").then(async lib => {
-        await lib.default();
+function getDecoder() {
+    // Start both small decoder requests before the large game downloads.
+    return decoder ??= Promise.all([
+        import("./brotli/brotli_dec_wasm.js"),
+        fetch("./brotli/brotli_dec_wasm_bg.wasm", { priority: "high" })
+    ]).then(async ([lib, wasm]) => {
+        await lib.default({ module_or_path: wasm });
         return lib;
     });
-    const { DecompressStream, BrotliStreamResultCode } = await decoder;
+}
+
+function unpack(response, type, { DecompressStream, BrotliStreamResultCode }) {
     const stream = new DecompressStream();
     const body = response.body.pipeThrough(new TransformStream({
         transform(chunk, output) {
@@ -45,9 +51,9 @@ async function load(cache, extension, type) {
         progress(bytes[extension]);
         return cached.blob();
     }
-    const response = await fetch(url);
+    const [lib, response] = await Promise.all([getDecoder(), fetch(url)]);
     if (!response.ok) throw new Error(response.statusText);
-    const file = await unpack(response, type);
+    const file = await unpack(response, type, lib);
     await cache?.put(url, new Response(file)).catch(() => {});
     return file;
 }
