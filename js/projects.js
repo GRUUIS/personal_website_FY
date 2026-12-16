@@ -99,11 +99,12 @@
     covers.disconnect();
     if (!matches.length) {
       work.innerHTML = '<div class="empty">' + t(['没有匹配的作品。','No projects match. ']) + '<button id="reset">' + t(['清除筛选','Clear filters']) + '</button></div>';
-      return;
+    } else if (view === 'map') {
+      renderMap();
+    } else {
+      work.innerHTML = (more.hidden || expanded ? matches : matches.slice(0,6)).map(card).join('');
     }
-    if (view === 'map') return renderMap();
-    work.innerHTML = (more.hidden || expanded ? matches : matches.slice(0,6)).map(card).join('');
-    work.querySelectorAll('img[data-src]').forEach(image => covers.observe(image));
+    document.querySelectorAll('img[data-src]:not([src])').forEach(image => covers.observe(image));
   }
 
   // Map each project's design topics on the left and its available materials on the right.

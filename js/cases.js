@@ -70,11 +70,11 @@
       index = (position + pictures.length) % pictures.length;
       const image = pictures[index];
       // Show the cached cover while the full-size artwork loads.
-      preview.src = image.src;
+      preview.src = image.src || image.dataset.src;
       if (image.dataset.full) {
         const full = new Image();
         full.onload = () => {
-          if (index === position) preview.src = full.src;
+          if (pictures[index] === image) preview.src = full.src;
         };
         full.src = image.dataset.full;
       }
@@ -120,6 +120,16 @@
   }
 
   if (pictures.length) setupViewer();
+
+  // Tall system maps can otherwise download several screens before the reader reaches them.
+  const maps = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.src = target.dataset.src;
+      maps.unobserve(target);
+    }
+  }, {rootMargin: '320px 0px'});
+  document.querySelectorAll('#maps img[data-src]').forEach(image => maps.observe(image));
   toggle.addEventListener('click', () => applyLanguage(copy('en', 'zh')));
   applyLanguage(localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'zh');
   window.addEventListener('scroll', highlightChapter, { passive: true });
