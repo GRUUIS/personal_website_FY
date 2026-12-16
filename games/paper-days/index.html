@@ -6,6 +6,26 @@
     <meta name="theme-color" content="#eadfc9">
     <title>纸间小日子 · Paper Days</title>
     <link rel="icon" href="favicon.ico">
+    <script>
+        // Start both downloads before the stylesheet and Unity loader are ready.
+        const worker = location.protocol === "file:" ? null : new Worker("Build/load-build.js");
+        let filesReady = worker && new Promise(resolve => {
+            worker.onmessage = ({ data }) => {
+                if (data.percent) return showProgress(data.percent);
+                worker.terminate();
+                resolve(data);
+            };
+            worker.onerror = () => resolve({ fallback: true });
+        });
+        function showProgress(percent) {
+            const bar = document.querySelector("#progress-bar");
+            if (!bar) return;
+            bar.style.width = percent + "%";
+            document.querySelector("#progress-copy").textContent =
+                percent < 95 ? "正在加载游戏资源 · " + percent + "%" : "正在启动游戏…";
+        }
+    </script>
+    <link rel="preload" as="script" href="Build/PaperDays.framework.js">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,7 +62,7 @@
                 <div class="progress-track" aria-hidden="true">
                     <span id="progress-bar"></span>
                 </div>
-                <small id="progress-copy">首次加载约 44 MB</small>
+                <small id="progress-copy">正在准备游戏…</small>
             </div>
         </section>
 
@@ -71,21 +91,40 @@
             productVersion: "1.0"
         };
 
-        function startGame() {
+        function showError(error) {
+            console.error(error);
+            loadingTitle.textContent = "游戏加载失败";
+            progressCopy.textContent = "请刷新页面重试";
+            loading.classList.add("has-error");
+        }
+
+        function startGame(files) {
+            if (files) {
+                config.dataUrl = URL.createObjectURL(files.data);
+                if (files.module) {
+                    const compiled = files.module;
+                    config.instantiateWasm = (imports, receive) => {
+                        WebAssembly.instantiate(compiled, imports).then(receive, showError);
+                        return {};
+                    };
+                } else {
+                    config.codeUrl = URL.createObjectURL(files.wasm);
+                }
+                showProgress(95);
+            }
             launch.hidden = true;
             return createUnityInstance(canvas, config, (progress) => {
-                const percent = Math.round(progress * 100);
-                progressBar.style.width = percent + "%";
-                progressCopy.textContent = "加载中 " + percent + "%";
+                if (!files) showProgress(Math.round(progress * 95));
             }).then((instance) => {
+                progressBar.style.width = "100%";
                 loading.classList.add("is-hidden");
                 fullscreenButton.disabled = false;
                 fullscreenButton.addEventListener("click", () => instance.SetFullscreen(1));
-            }).catch((error) => {
-                console.error(error);
-                loadingTitle.textContent = "游戏加载失败";
-                progressCopy.textContent = "请刷新页面重试";
-                loading.classList.add("has-error");
+            }).catch(showError).finally(() => {
+                if (files) {
+                    URL.revokeObjectURL(config.dataUrl);
+                    if (files.wasm) URL.revokeObjectURL(config.codeUrl);
+                }
             });
         }
 
@@ -101,15 +140,11 @@
                     document.querySelector("#file-status").textContent = "请同时选择 PaperDays.data 和 PaperDays.wasm。";
                     return;
                 }
-                config.dataUrl = URL.createObjectURL(data);
-                config.codeUrl = URL.createObjectURL(new Blob([wasm], { type: "application/wasm" }));
-                startGame().finally(() => {
-                    URL.revokeObjectURL(config.dataUrl);
-                    URL.revokeObjectURL(config.codeUrl);
-                });
+                startGame({ data, wasm: new Blob([wasm], { type: "application/wasm" }) });
             };
         } else {
-            startGame();
+            filesReady.then(files => startGame(files.fallback ? null : files));
+            filesReady = null;
         }
     </script>
 </body>
